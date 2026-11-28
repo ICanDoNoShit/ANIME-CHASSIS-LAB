@@ -621,7 +621,7 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
     watchOut: 'Flattening the entire inner arch flat to the ground like a flipper.',
   },
 
-  // ======================== torso_front (13 steps) ========================
+  // ======================== torso_front (14 steps) ========================
   torso_spine_sternum: {
     shortTitle: 'Spine & Sternum',
     title: 'Step 1: Central Axis (Spine + Sternum)',
@@ -653,43 +653,53 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'Set shoulder span, ~15° forward pelvic tilt, and the two beltline beacons (ASIS corners).',
     howToDraw:
       'Sweep S-curved clavicles from the jugular notch and plant a trapezoidal pelvis below with clear waist breathing room.',
-    watchOut: 'jamming the pelvis up against the ribs or missing pelvic twist in 3/4.',
+    watchOut: 'Jamming the pelvis up against the ribs or missing pelvic twist in 3/4.',
+  },
+  torso_transversus: {
+    shortTitle: 'Transversus Abdominis (Deepest Corset)',
+    title: 'Step 4: Transversus Abdominis',
+    attachment:
+      'Wraps the abdomen horizontally from the lumbar spine and lower 6 ribs straight to the linea alba beneath every abs and oblique layer.',
+    functionDesc:
+      'Inner cylinder corset pulling the waist inward and forming the foundational core depth between ribs and hips.',
+    howToDraw:
+      'Before outer layers cover it, you clearly see the true waist cylinder linking the ribcage to the pelvis.',
+    watchOut: 'Leaving the waist hollow with no inner muscular cylinder support.',
+  },
+  torso_internal_oblique: {
+    shortTitle: 'Internal Obliques (Deep Belt)',
+    title: 'Step 5: Internal Abdominal Obliques',
+    attachment:
+      'Fan upward/forward from pelvic crest and lumbar fascia perpendicular to external obliques toward lower ribs.',
+    functionDesc: 'Partner with external obliques to twist waist and fill the soft lateral torso wall.',
+    howToDraw:
+      'Clearly visible before rectus and external obliques drape over them, giving sturdy waist thickness.',
+    watchOut: 'Pinching male waists hourglass-thin as if zero muscle bridges ribs to hips.',
+  },
+  torso_serratus: {
+    shortTitle: 'Serratus Anterior ("Fingers")',
+    title: 'Step 6: Serratus Anterior',
+    attachment:
+      'Grips lateral ribs 1–9 with 8–9 serrated slips wrapping backward around the egg under the scapula.',
+    functionDesc: 'Hugs the scapula flat to ribs and rotates it upward when arms lift overhead.',
+    howToDraw:
+      'At this stage the entire serrated fan from ribs to scapula is visible before pec major and lats partly blanket it.',
+    watchOut: 'Turning serratus slips into 6 sharp saw teeth on quiet relaxed poses.',
   },
   torso_pec_minor: {
     shortTitle: 'Pectoralis Minor (Underlay)',
-    title: 'Step 4: Pectoralis Minor',
+    title: 'Step 7: Pectoralis Minor',
     attachment:
       'Runs from front ribs 3–5 obliquely up and out onto the coracoid hook beneath the clavicle.',
     functionDesc:
       'Pulls shoulder forward/down and pads the deep upper shelf underneath pectoralis major.',
     howToDraw:
-      'Never outlined separately in clean lineart, yet rounds out the upper chest pad leading into the armpit.',
+      'Clearly seen before pec major drapes across it, rounding out the upper chest shelf leading into the armpit.',
     watchOut: 'Drawing upper chest walls wafer-thin with no layered mass beneath major pecs.',
-  },
-  torso_serratus: {
-    shortTitle: 'Serratus Anterior ("Fingers")',
-    title: 'Step 5: Serratus Anterior',
-    attachment:
-      'Grips lateral ribs 1–9 with 8–9 serrated slips wrapping backward around the egg under the scapula.',
-    functionDesc: 'Hugs the scapula flat to ribs and rotates it upward when arms lift overhead.',
-    howToDraw:
-      'Show just 3–4 soft diagonal petals along the side ribs below chest and ahead of armpit on raised arms.',
-    watchOut: 'Turning serratus slips into 6 sharp saw teeth on quiet relaxed poses.',
-  },
-  torso_pec_major: {
-    shortTitle: 'Pectoralis Major',
-    title: 'Step 6: Pectoralis Major ("Chest Shield")',
-    attachment:
-      'Fans from clavicle, sternum, and upper ribs to twist into a flat strap anchoring onto the upper HUMERUS (beneath the deltoid).',
-    functionDesc:
-      'Pulls arm across body; raising the arm drags the entire outer chest border diagonally up behind the shoulder.',
-    howToDraw:
-      'Keep lower and armpit edges crisp with a slight angular break, softening upper and central sternal borders in stylized art.',
-    watchOut: 'Closing both pecs inside full O-rings — looks like stiff plastic armor plates.',
   },
   torso_rectus_abdominis: {
     shortTitle: 'Abs (Rectus Abdominis)',
-    title: 'Step 7: Rectus Abdominis & Linea Alba',
+    title: 'Step 8: Rectus Abdominis & Linea Alba',
     attachment:
       'Starts HIGH on costal cartilages 5–7 and xiphoid, descending as a twin strap straight to the pubis.',
     functionDesc:
@@ -697,16 +707,6 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
     howToDraw:
       'Run a delicate center crease down to the navel, hint outer band borders, and tuck subtle shadow inside the "^" costal arch.',
     watchOut: 'Dropping the top pair of abs below the ribs or outlining every brick boldly.',
-  },
-  torso_internal_oblique: {
-    shortTitle: 'Internal Obliques (Deep Belt)',
-    title: 'Step 8: Internal Abdominal Obliques',
-    attachment:
-      'Fan upward/forward from pelvic crest and lumbar fascia perpendicular to external obliques toward lower ribs.',
-    functionDesc: 'Partner with external obliques to twist waist and fill the soft lateral torso wall.',
-    howToDraw:
-      'Mostly veiled under external obliques, supplying sturdy waist thickness so torsos don’t cave inward.',
-    watchOut: 'Pinching male waists hourglass-thin as if zero muscle bridges ribs to hips.',
   },
   torso_external_oblique: {
     shortTitle: 'External Obliques (Flank Pad + V-Line)',
@@ -718,39 +718,20 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'Build a soft firm overhang pad atop the pelvic corner and sweep a crisp oblique V-cut down toward the groin.',
     watchOut: 'Skipping the flank step over hip bones — lower belly turns flat and featureless.',
   },
-  torso_scm: {
-    shortTitle: 'SCM (Neck V-Straps)',
-    title: 'Step 10: Sternocleidomastoid (SCM)',
+  torso_pec_major: {
+    shortTitle: 'Pectoralis Major',
+    title: 'Step 10: Pectoralis Major ("Chest Shield")',
     attachment:
-      'Drops from mastoid bone behind ear diagonally forward in two heads right into the jugular notch and inner clavicle.',
-    functionDesc: 'Rotates head and anchors neck visually onto ribcage with a crisp V-tie.',
+      'Fans from clavicle, sternum, and upper ribs to twist into a flat strap anchoring onto the upper HUMERUS (beneath the deltoid).',
+    functionDesc:
+      'Pulls arm across body; raising the arm drags the entire outer chest border diagonally up behind the shoulder.',
     howToDraw:
-      'Sketch 1 taut diagonal cord on the stretched side of a turned head plus a tiny notch tick between clavicles.',
-    watchOut: 'Standing the neck vertically straight off clavicles with no forward lean or V convergence.',
-  },
-  torso_deltoid: {
-    shortTitle: 'Deltoid ("Shoulder Pad")',
-    title: 'Step 11: Deltoid Muscle',
-    attachment:
-      'Sweeps from outer third of clavicle, acromion, and scapular spine into a sharp tip halfway down the humerus.',
-    functionDesc: 'Caps shoulder joint and overlaps pectoralis major insertion beneath the arm.',
-    howToDraw:
-      'Use an arrow-teardrop cap; let the clean seam between pec and anterior deltoid anchor the shoulder volume.',
-    watchOut: 'Detaching deltoid from clavicle or gapping it away from the pectoral mass.',
-  },
-  torso_trapezius: {
-    shortTitle: 'Trapezius (Neck Ramp)',
-    title: 'Step 12: Trapezius Muscle',
-    attachment:
-      'Hooks onto skull base, neck, and thoracic spine, draping forward onto outer clavicles and scapulae.',
-    functionDesc: 'Builds the sloped ~25–35° collar ramp from ears to shoulders front and back.',
-    howToDraw:
-      'Slope gently (~25–35°) from neck to shoulder corners; keep it slender and clean on lean male characters.',
-    watchOut: 'Dropping a vertical pipe neck onto flat horizontal plank shoulders.',
+      'Keep lower and armpit edges crisp with a slight angular break, softening upper and central sternal borders in stylized art.',
+    watchOut: 'Closing both pecs inside full O-rings — looks like stiff plastic armor plates.',
   },
   torso_lats: {
     shortTitle: 'Lats (Lateral "Wings")',
-    title: 'Step 13: Latissimus Dorsi (Anterior Silhouette)',
+    title: 'Step 11: Latissimus Dorsi (Anterior Silhouette)',
     attachment:
       'Wraps waist from behind, fans up sides of ribcage, and dives deep inside the armpit onto the humerus.',
     functionDesc:
@@ -759,8 +740,38 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'Add a gentle tapering sweep under each armpit down toward the waist for instant 3/4 torso depth.',
     watchOut: 'Drawing straight vertical side walls all the way from armpits to hips.',
   },
+  torso_scm: {
+    shortTitle: 'SCM (Neck V-Straps)',
+    title: 'Step 12: Sternocleidomastoid (SCM)',
+    attachment:
+      'Drops from mastoid bone behind ear diagonally forward in two heads right into the jugular notch and inner clavicle.',
+    functionDesc: 'Rotates head and anchors neck visually onto ribcage with a crisp V-tie.',
+    howToDraw:
+      'Sketch 1 taut diagonal cord on the stretched side of a turned head plus a tiny notch tick between clavicles.',
+    watchOut: 'Standing the neck vertically straight off clavicles with no forward lean or V convergence.',
+  },
+  torso_trapezius: {
+    shortTitle: 'Trapezius (Neck Ramp)',
+    title: 'Step 13: Trapezius Muscle',
+    attachment:
+      'Hooks onto skull base, neck, and thoracic spine, draping forward onto outer clavicles and scapulae.',
+    functionDesc: 'Builds the sloped ~25–35° collar ramp from ears to shoulders front and back.',
+    howToDraw:
+      'Slope gently (~25–35°) from neck to shoulder corners; keep it slender and clean on lean male characters.',
+    watchOut: 'Dropping a vertical pipe neck onto flat horizontal plank shoulders.',
+  },
+  torso_deltoid: {
+    shortTitle: 'Deltoid (Outer Shoulder Finale)',
+    title: 'Step 14: Deltoid Muscle',
+    attachment:
+      'Sweeps from outer clavicle, acromion, and scapular spine onto mid-humerus over pec major and trapezius.',
+    functionDesc: 'Outermost shoulder cap wrapping the joint and overlapping the pectoralis major insertion.',
+    howToDraw:
+      'Use an arrow-teardrop cap; let the clean seam between pec and anterior deltoid anchor the shoulder volume.',
+    watchOut: 'Detaching deltoid from clavicle or gapping it away from the pectoral mass.',
+  },
 
-  // ======================== back_shoulders (14 steps) ========================
+  // ======================== back_shoulders (16 steps) ========================
   back_bones_axial: {
     shortTitle: 'Spine, Ribs & Pelvis',
     title: 'Step 1: Spine, Ribs & Pelvis',
@@ -784,11 +795,11 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
     watchOut: 'Freezing scapulae vertically upright when arms are lifted high.',
   },
   back_erectors: {
-    shortTitle: 'Erector Spinae (Lower Back)',
-    title: 'Step 3: Spinal Erector Columns',
+    shortTitle: 'Erectors & Quadratus Lumborum',
+    title: 'Step 3: Spinal Erectors & Quadratus Lumborum',
     attachment:
-      'Anchor broadly onto sacrum and rear pelvis crest, climbing as twin stout columns alongside the spine.',
-    functionDesc: 'Extend the back upright and carve the central vertical furrow in the lower back.',
+      'Anchor broadly onto sacrum and rear pelvis crest as twin stout columns alongside the spine, braced by quadratus lumborum between rib 12 and iliac crest.',
+    functionDesc: 'Extend the back upright, brace the lumbar flank, and carve the central vertical furrow.',
     howToDraw:
       'In the lower back, draw two smooth parallel pillars flanking the center valley rather than a blank flat board.',
     watchOut: 'Leaving lower back flat with zero center spinal furrow.',
@@ -854,11 +865,21 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'In raised or spread arms, spot that thick little pillow tucked cleanly between rear deltoid and lats — that’s teres major!',
     watchOut: 'Smearing the rear armpit into one smooth line with zero step between deltoid, teres major, and lats.',
   },
+  back_obliques: {
+    shortTitle: 'External Obliques (Under Lats)',
+    title: 'Step 10: External Obliques (Posterior Flank)',
+    attachment:
+      'Span from lower ribs down to pelvic crest along the rear flanks, clearly visible before upper lat wings overlap them.',
+    functionDesc: 'Form the beltline flank pad visible both in back view and side profile.',
+    howToDraw:
+      'Just below the lat wing, indicate a modest flank pad resting atop the pelvic beltline.',
+    watchOut: 'Dropping lat wings all the way down to hips with zero oblique waist step.',
+  },
   back_lats: {
     shortTitle: 'Latissimus Dorsi (Wings)',
-    title: 'Step 10: Latissimus Dorsi',
+    title: 'Step 11: Latissimus Dorsi',
     attachment:
-      'Begins as a dense lower-back diamond tendon off sacrum/pelvis, sweeps over lower scapular tip, and twists into the armpit.',
+      'Begins as a dense lower-back diamond tendon over erectors and obliques, sweeps over lower scapular tip, and twists into the armpit.',
     functionDesc: 'Pulls arm down/back and flares the upper back into a strong V-shape above waist.',
     howToDraw:
       'Contrast the concave flat diamond tendon at the lower spine against the fleshy flaring wings higher up.',
@@ -866,18 +887,18 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
   },
   back_trapezius: {
     shortTitle: 'Trapezius Diamond',
-    title: 'Step 11: Trapezius Muscle',
+    title: 'Step 12: Trapezius Muscle',
     attachment:
-      'Spans skull base and all 12 thoracic vertebrae, converging into scapular spines and clavicles.',
+      'Spans skull base and all 12 thoracic vertebrae over rhomboids and supraspinatus, converging into scapular spines and clavicles.',
     functionDesc:
-      'Forms a vast diamond hood blanketing rhomboids and upper scapular blades.',
+      'Forms a vast diamond hood blanketing the upper back.',
     howToDraw:
-      'Keep a small flat diamond dimple around C7; run the sharp lower tip nearly down to mid-back.',
+      'Keep a small flat diamond dimple around C7; run the sharp lower tip nearly down to mid-back over the lats.',
     watchOut: 'Ending trapezius way too high on the neck or drawing straight vertical outer sides.',
   },
   back_deltoid: {
     shortTitle: 'Rear Deltoid (Shoulder Wrap)',
-    title: 'Step 12: Posterior Deltoid',
+    title: 'Step 13: Posterior Deltoid',
     attachment:
       'Anchors right along the scapular spine (mirroring trapezius) and wraps down onto humerus over teres muscles and triceps.',
     functionDesc: 'Pulls arm back and stitches scapular spine smoothly into the upper arm.',
@@ -885,28 +906,36 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'Track how the lower border of rear deltoid drapes directly over the long triceps head with a crisp shadow notch.',
     watchOut: 'Disconnecting rear deltoid from the scapular spine or triceps interlock.',
   },
-  back_obliques: {
-    shortTitle: 'External Obliques (Rear Waist)',
-    title: 'Step 13: External Obliques (Posterior View)',
+  back_gluteus_minimus: {
+    shortTitle: 'Gluteus Minimus (Deep Side Hip)',
+    title: 'Step 14: Gluteus Minimus',
     attachment:
-      'Span from lower ribs down to pelvic crest, bridging the lateral gap between lats and pelvis.',
-    functionDesc: 'Form the beltline flank pad visible both in back view and side profile.',
-    howToDraw:
-      'Just below the lat wing, indicate a modest flank pad resting atop the pelvic beltline.',
-    watchOut: 'Dropping lat wings all the way down to hips with zero oblique waist step.',
+      'Sits deep beneath gluteus medius and maximus directly against the iliac blade, inserting onto the front trochanter.',
+    functionDesc: 'Stabilizes pelvic tilt during stride and provides deep lateral hip foundation.',
+    howToDraw: 'Seen only before gluteus medius blankets the side hip.',
+    watchOut: 'Thinking gluteal mass is a single thin sheet.',
   },
-  back_glutes: {
-    shortTitle: 'Glutes & Sacral Junction',
-    title: 'Step 14: Upper Pelvis — Gluteus Medius & Maximus',
+  back_gluteus_medius: {
+    shortTitle: 'Gluteus Medius (Upper Hip Shelf)',
+    title: 'Step 15: Gluteus Medius',
     attachment:
-      'Fan outward/down from sacrum and rear iliac crests (where lumbar dimples sit!) toward the lateral femoral trochanter.',
-    functionDesc: 'Anchor the back into the legs through the flat triangular sacrum.',
+      'Covers gluteus minimus over the upper iliac crest (beside lumbar dimples) down onto the greater trochanter.',
+    functionDesc: 'Sculpts the rounded upper side-hip shelf sitting higher than gluteus maximus.',
+    howToDraw: 'Gives the clear lateral fullness above the subtle trochanter hollow.',
+    watchOut: 'Dropping outer hip volume straight down to mid-buttock.',
+  },
+  back_gluteus_maximus: {
+    shortTitle: 'Gluteus Maximus (Back Finale)',
+    title: 'Step 16: Gluteus Maximus & Sacral Junction',
+    attachment:
+      'Fans from sacrum and coccyx across the deep rotators and lower pelvis edge toward the outer femur.',
+    functionDesc: 'Completes the back-to-leg anchor through the flat sacral triangle.',
     howToDraw:
       'Place two dimple ticks at upper sacral corners + an inverted-V wedge flowing naturally into the glutes.',
-    watchOut: 'Forgetting gluteus medius at hip sides or sticking round glute spheres below the sacrum.',
+    watchOut: 'Sticking two round glute spheres below the sacrum.',
   },
 
-  // ======================== pelvis_thigh (16 steps) ========================
+  // ======================== pelvis_thigh (20 steps) ========================
   hip_bones_pelvis: {
     shortTitle: 'Pelvis, Sacrum & Lumbar',
     title: 'Step 1: Pelvic Bones & Sacrum',
@@ -949,127 +978,161 @@ export const STEP_ITEMS_EN_BODY: Record<string, StepEnText> = {
       'Tucked deep beneath gluteus maximus, binding rear pelvis tightly to the greater trochanter.',
     watchOut: 'Missing the deep rear linkage stabilizing the femur head inside the pelvis.',
   },
+  hip_gluteus_minimus: {
+    shortTitle: 'Gluteus Minimus (Deep Side Hip)',
+    title: 'Step 5: Gluteus Minimus',
+    attachment:
+      'Rests flat on the outer iliac wing deeper than gluteus medius, anchoring onto the anterior greater trochanter.',
+    functionDesc: 'Steadies pelvic level in stance and forms the deep inner layer of the side hip wall.',
+    howToDraw: 'Clearly visible only before gluteus medius covers it.',
+    watchOut: 'Ignoring the deep structural hip support underneath gluteus medius.',
+  },
   hip_gluteus_medius: {
     shortTitle: 'Gluteus Medius (Side Hip Pad)',
-    title: 'Step 5: Gluteus Medius',
+    title: 'Step 6: Gluteus Medius',
     attachment:
-      'Covers the upper outer iliac wing (under the belt!) and narrows straight down onto the top of the greater trochanter.',
+      'Blankets gluteus minimus over the upper outer iliac wing (under the belt!) and narrows straight down onto the top of the greater trochanter.',
     functionDesc:
-      'Steadies the pelvis when standing on one leg and sculpts the rounded upper lateral hip pad above gluteus maximus.',
+      'Abducts thigh and sculpts the rounded upper lateral hip pad above gluteus maximus.',
     howToDraw:
       'Gives the full upper lateral hip curve above the subtle trochanter dimple.',
     watchOut: 'Sinking the upper hip side inward and cutting volume off down at glute level.',
   },
   hip_tfl: {
     shortTitle: 'TFL — Tensor Fasciae Latae',
-    title: 'Step 6: TFL (Anterior Lateral Lock)',
+    title: 'Step 7: TFL (Anterior Lateral Lock)',
     attachment:
       'Starts right on the front pelvic corner (ASIS), sweeps backward/down OVER the trochanter, and feeds into the long flat IT band to the shin.',
     functionDesc:
       'Helps flex/abduct thigh and carves the crisp lateral bulge right where belly transitions into leg.',
     howToDraw:
-      'Crucial compact teardrop ahead of the trochanter: when the hip flexes, it pops right below the ASIS corner!',
+      'Compact teardrop ahead of the trochanter: pops crisply below the ASIS corner when flexing the hip.',
     watchOut: 'Sweeping outer hip contour in one plain half-circle with zero TFL step.',
   },
   hip_gluteus_maximus: {
     shortTitle: 'Gluteus Maximus',
-    title: 'Step 7: Gluteus Maximus',
+    title: 'Step 8: Gluteus Maximus',
     attachment:
-      'Sweeps diagonally down/out from sacrum and coccyx across the trochanter into the IT band and upper femur.',
+      'Sweeps diagonally down/out from sacrum across the deep rotators and trochanter into the IT band and upper femur.',
     functionDesc: 'Extends hip backward; shaped like a beveled square/butterfly rather than a sphere!',
     howToDraw:
       'Keep the lower fold horizontal near center sloping gently outward; bevel the upper outer side flat toward the trochanter.',
     watchOut: 'Drawing two perfect round balls or ringing glutes off from thighs.',
   },
-  hip_adductors: {
-    shortTitle: 'Adductors (Inner Thigh Wedge)',
-    title: 'Step 8: Pectineus & Adductor Group',
+  hip_adductors_deep: {
+    shortTitle: 'Adductor Magnus & Minimus (Deep Shield)',
+    title: 'Step 9: Adductor Magnus & Minimus',
     attachment:
-      'Fan outward from the lower front pelvis (pubis & ischium) down the inner two-thirds of the femur.',
-    functionDesc: 'Pull legs together and supply upper inner-thigh bulk tapering smoothly above knee.',
+      'Huge deep inner-thigh fan spanning from ischium/pubis along the rear-medial femur nearly down to the knee.',
+    functionDesc: 'Creates the primary deep inner-thigh foundation beneath anterior adductors and gracilis.',
+    howToDraw: 'Without this deep sheet, the inner thigh would look hollow behind the front adductors.',
+    watchOut: 'Assuming inner-thigh thickness sits only in front.',
+  },
+  hip_adductor_brevis: {
+    shortTitle: 'Adductor Brevis (Middle Layer)',
+    title: 'Step 10: Adductor Brevis',
+    attachment:
+      'Sits between adductor magnus behind and pectineus/adductor longus in front right below the groin.',
+    functionDesc: 'Builds middle-layer upper-groin fullness before anterior adductors cover it.',
+    howToDraw: 'Visible clearly in layered assembly prior to pectineus and adductor longus.',
+    watchOut: 'Flattening the layered groin wedge into a single strap.',
+  },
+  hip_adductors: {
+    shortTitle: 'Pectineus & Adductor Longus (Front Groin)',
+    title: 'Step 11: Pectineus & Adductor Longus',
+    attachment:
+      'Run from the pubic arch onto the upper/mid-femur over deeper adductors to form the front-medial groin slope.',
+    functionDesc: 'Pull legs together and sculpt the prominent upper medial fullness tapering above knee.',
     howToDraw:
       'Full medial curve in the upper thigh sloping neatly inward below mid-thigh to reveal the inner quad teardrop.',
     watchOut: 'Leaving a straight arch gap up at pelvis or carrying pipe thickness to knee.',
   },
   hip_gracilis: {
     shortTitle: 'Gracilis (Inner Ribbon)',
-    title: 'Step 9: Gracilis Muscle',
+    title: 'Step 12: Gracilis Muscle',
     attachment:
-      'Runs straight down the innermost wall of the thigh from pubis to tuck behind the inner knee.',
+      'Runs straight down the innermost wall of the thigh over the adductors to tuck behind the inner knee.',
     functionDesc: 'Assists adduction and knee flexion while creating a clean flat inner thigh border.',
     howToDraw:
-      'Rarely drawn alone from front view, yet keeps the inner thigh edge sleek down into the knee.',
+      'Keeps the inner thigh contour sleek and clean down into the knee.',
     watchOut: 'Breaking the inner thigh contour with unnecessary lumpy bumps.',
   },
   hip_vastus_intermedius: {
     shortTitle: 'Vastus Intermedius (Deep Quad)',
-    title: 'Step 10: Vastus Intermedius',
-    attachment: 'Sheathes the anterior femur shaft directly down into the kneecap base.',
+    title: 'Step 13: Vastus Intermedius',
+    attachment: 'Sheathes the anterior femur shaft directly underneath rectus femoris down into the kneecap base.',
     functionDesc: 'Deepest quad pillow lifting rectus femoris off the slender bone core.',
     howToDraw: 'Invisible outside, yet generates true forward thigh thickness over the thin femur.',
     watchOut: 'Assuming front thigh thickness comes purely from the narrow surface rectus strap.',
   },
   hip_vastus_lateralis: {
     shortTitle: 'Vastus Lateralis (Outer Thigh Arc)',
-    title: 'Step 11: Vastus Lateralis',
+    title: 'Step 14: Vastus Lateralis',
     attachment:
       'Begins high beneath the greater trochanter and sweeps down a long outer arc to the kneecap.',
-    functionDesc: 'Drives the long dominant lateral thigh curve in front and side views!',
+    functionDesc: 'Drives the long dominant lateral thigh curve in front and side views.',
     howToDraw:
       'Sweep the outer curve generously with peak fullness high/mid-thigh tapering gracefully toward outer knee.',
     watchOut: 'Making outer thigh peak sit equally low as the inner knee teardrop.',
   },
   hip_vastus_medialis: {
     shortTitle: 'Vastus Medialis (Knee Teardrop)',
-    title: 'Step 12: Vastus Medialis',
+    title: 'Step 15: Vastus Medialis',
     attachment:
       'Wraps the lower inner femur to bulge low right above the medial rim of the kneecap.',
-    functionDesc: 'Stabilizes patella at lockout and anchors the lower partner of thigh rhythm!',
+    functionDesc: 'Stabilizes patella at lockout and anchors the lower partner of thigh rhythm.',
     howToDraw:
-      'Classic inner knee "teardrop": ALWAYS sits noticeably LOWER than the outer vastus lateralis!',
+      'Classic inner knee "teardrop": ALWAYS sits noticeably LOWER than the outer vastus lateralis.',
     watchOut: 'Aligning medial and lateral thigh contours symmetrically above the kneecap.',
   },
   hip_rectus_femoris: {
     shortTitle: 'Rectus Femoris (Central Column)',
-    title: 'Step 13: Rectus Femoris',
+    title: 'Step 16: Rectus Femoris',
     attachment:
-      'Originates ABOVE the hip joint (on pelvic AIIS below ASIS) and runs down mid-thigh onto the kneecap tendon.',
+      'Originates ABOVE the hip joint (on pelvic AIIS below ASIS) and drops over vastus intermedius onto the kneecap tendon.',
     functionDesc:
       'Flexes hip and extends knee; flattens cleanly into a broad tendon shelf over the lower quarter.',
     howToDraw:
-      'Forms the central thigh fullness tucking into a pocket under the groin when lifting knee; leave a flat tendon plane right above kneecap!',
+      'Forms the central thigh fullness; leave a flat tendon plane right above kneecap.',
     watchOut: 'Bulging muscle belly straight into the kneecap with zero flat tendon shelf.',
   },
   hip_sartorius: {
     shortTitle: 'Sartorius (Belt-to-Knee Strap)',
-    title: 'Step 14: Sartorius (Key Lock!)',
+    title: 'Step 17: Sartorius (Key Lock)',
     attachment:
-      'Starts right on the front pelvic corner (ASIS by belt!), crosses obliquely over thigh, and tucks BEHIND inner knee!',
+      'Starts right on the front pelvic corner (ASIS by belt), crosses obliquely over quads & adductors, and tucks BEHIND inner knee.',
     functionDesc:
       'Externally rotates thigh and serves artists as the diagonal zipper tying ASIS corner to inner knee.',
     howToDraw:
       'Trace a smooth S-line down-inward from ASIS — shadows between quads and adductors follow it naturally.',
     watchOut: 'Failing to connect the front pelvic corner rhythmically to the inner knee.',
   },
+  hip_semimembranosus: {
+    shortTitle: 'Semimembranosus (Deep Inner Hamstring)',
+    title: 'Step 18: Semimembranosus (Deep Layer)',
+    attachment:
+      'Descends as a broad flat sheet beneath semitendinosus down the inner-rear thigh onto the upper medial tibia.',
+    functionDesc: 'Flexes the knee and forms the deep inner-rear thigh bed underneath semitendinosus.',
+    howToDraw: 'Visible broadly before the slim superficial semitendinosus drapes across it.',
+    watchOut: 'Lumping both inner hamstrings into a single cord.',
+  },
+  hip_semitendinosus: {
+    shortTitle: 'Semitendinosus (Inner Knee Cord)',
+    title: 'Step 19: Semitendinosus Muscle',
+    attachment:
+      'Rides atop semimembranosus as an elongated belly tapering into a crisp round cord behind the inner knee.',
+    functionDesc: 'Builds the taut inner hamstring tendon framing the back-of-knee hollow.',
+    howToDraw: 'Clean slim inner cord wrapping behind the medial knee joint.',
+    watchOut: 'Losing the crisp inner tendon behind the knee.',
+  },
   hip_biceps_femoris: {
-    shortTitle: 'Biceps Femoris (Outer Rear)',
-    title: 'Step 15: Biceps Femoris',
+    shortTitle: 'Biceps Femoris (Outer Rear Finale)',
+    title: 'Step 20: Biceps Femoris',
     attachment:
       'Drops out from under the glute off the ischial tuberosity down to the outer fibular head below the knee.',
     functionDesc: 'Bends the knee and narrows into a sharp taut outer tendon framing the back knee pit.',
     howToDraw:
-      'In rear 3/4 and profile, separates front quads (IT band) from rear thigh cleanly down to outer knee.',
+      'In rear 3/4 and profile, separates front quads (IT band) from rear thigh; leaves the diamond knee hollow between it and semitendinosus.',
     watchOut: 'Rounding the back knee transition softly with zero tendon crispness.',
-  },
-  hip_semis: {
-    shortTitle: 'Semitendinosus & Semimembranosus',
-    title: 'Step 16: Medial Hamstrings (Thigh Finale)',
-    attachment:
-      'Run from ischial tuberosity beneath glutes down the inner-rear thigh to tuck medially below the knee.',
-    functionDesc:
-      'Flex the knee alongside biceps femoris, forming matching inner cords across the back-of-knee diamond.',
-    howToDraw:
-      'Between biceps femoris and semitendinosus sits the diamond hollow behind the knee — 1–2 crisp lines behind knee read instantly.',
-    watchOut: 'Merging rear thigh smoothly into calf without distinct hamstring tendon bridges.',
   },
 };

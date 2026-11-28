@@ -15,39 +15,39 @@ export const STEP_MODULES_EN: Record<BodyPartModuleId, ModuleEnText> = {
   },
   torso_front: {
     title: 'Torso: Chest & Abdomen',
-    subtitle: 'Step by step from spine and sternum through ribs to pecs, abs, and oblique flanks',
+    subtitle: '14 inside-out steps: spine and transversus through deep obliques/serratus/pec minor to abs, pecs, trapezius & deltoid',
   },
   back_shoulders: {
     title: 'Back & Shoulder Blades',
-    subtitle: 'Layered back build: sacrum and erectors through rhomboids to lats and trapezius',
+    subtitle: '16 inside-out steps: erectors and deep scapular/gluteal layers before obliques, lats, trapezius & gluteus maximus',
   },
   pelvis_thigh: {
     title: 'Pelvis & Thigh (Hip Anchor)',
-    subtitle: 'Inspect the hip joint step by step: femoral L-neck and every muscle tying leg to pelvis',
+    subtitle: '20 inside-out steps: deep rotators, gluteus minimus & deep adductors before superficial hip & thigh layers',
   },
   full_leg_single: {
     title: 'Full Single Leg (Thigh + Knee + Shin)',
-    subtitle: 'One leg pelvis-to-foot: see how thigh and lower-leg muscles interlock across the knee',
+    subtitle: '31 inside-out steps pelvis-to-foot: every deep layer on hip, thigh, shin & foot shown before outer muscles cover it',
   },
   arm_single: {
     title: 'Arm: Upper Arm & Forearm',
-    subtitle: 'One full arm close-up — every head, flexor, and extensor added individually',
+    subtitle: '24 inside-out steps: supinator, pronator quadratus, deep flexors/extensors & hand interossei shown before outer layers',
   },
   hand_single: {
     title: 'Hand Close-Up (Forearm → Hand)',
-    subtitle: 'Forearm + hand linked (9 steps): bones, deep/superficial flexors, extensors, interossei, thenar & hypothenar',
+    subtitle: 'Forearm + hand linked (14 inside-out steps): bones, pronator quadratus, deep/mid/outer flexors & extensors, deep palm & pads',
   },
   lower_leg_single: {
     title: 'Lower Leg, Knee & Foot',
-    subtitle: 'One lower leg close-up: knee hinge, soleus, calf heart, Achilles, shin & foot',
+    subtitle: '17 inside-out steps: popliteus & tibialis posterior, soleus, calf, deep extensors/fibularis & 5-layer foot',
   },
   foot_single: {
     title: 'Foot Close-Up (Shin → Foot)',
-    subtitle: 'Shin + foot linked (9 steps): bones, deep flexors, calf & Achilles, anterior/fibularis tendons, dorsal pad & sole',
+    subtitle: 'Shin + foot linked (15 inside-out steps): bones, deep posterior/soleus/calf, anterior & fibularis layers, 5-layer foot',
   },
   head_neck: {
     title: 'Head & Neck',
-    subtitle: 'From cranium and mandible through cervical column and SCM to chewing & facial muscles',
+    subtitle: '15 inside-out steps: scalenes before splenius, deep buccinator before masseter, and facial layers',
   },
 };
 
