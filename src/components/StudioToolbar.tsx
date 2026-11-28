@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Sun, Eye, Camera, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
 import { CameraPresetKey, ShadingMode } from '../three/toonMaterials';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -45,30 +45,50 @@ export const StudioToolbar: React.FC<StudioToolbarProps> = ({
   onToggleFullscreen,
 }) => {
   const { isEn } = useLanguage();
+  const [activeAngle, setActiveAngle] = useState<CameraPresetKey>('front');
 
   return (
     <div className="studio-toolbar">
       <div className="toolbar-group">
         <Camera size={14} color="#60a5fa" />
         <span className="toolbar-label">{isEn ? 'Angle:' : 'Ракурс:'}</span>
-        <div className="btn-group">
+        <div className="btn-group desktop-only-chips">
           {CAMERA_PRESETS.map((p) => (
             <button
               key={p.key}
               type="button"
               className="btn-chip"
-              onClick={() => onCameraPreset(p.key)}
+              onClick={() => {
+                setActiveAngle(p.key);
+                onCameraPreset(p.key);
+              }}
             >
               {isEn ? p.labelEn : p.labelRu}
             </button>
           ))}
         </div>
+        <select
+          className="mobile-toolbar-select"
+          value={activeAngle}
+          onChange={(e) => {
+            const preset = e.target.value as CameraPresetKey;
+            setActiveAngle(preset);
+            onCameraPreset(preset);
+          }}
+          aria-label={isEn ? 'Camera angle' : 'Ракурс камеры'}
+        >
+          {CAMERA_PRESETS.map((p) => (
+            <option key={p.key} value={p.key}>
+              {isEn ? p.labelEn : p.labelRu}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="toolbar-group">
         <Sparkles size={14} color="#fbbf24" />
         <span className="toolbar-label">{isEn ? 'Shader:' : 'Шейдер:'}</span>
-        <div className="btn-group">
+        <div className="btn-group desktop-only-chips">
           <button
             type="button"
             className={`btn-chip ${shadingMode === 'realistic' ? 'active' : ''}`}
@@ -91,6 +111,16 @@ export const StudioToolbar: React.FC<StudioToolbarProps> = ({
             {isEn ? 'Gypsum' : 'Гипс'}
           </button>
         </div>
+        <select
+          className="mobile-toolbar-select"
+          value={shadingMode}
+          onChange={(e) => onShadingModeChange(e.target.value as ShadingMode)}
+          aria-label={isEn ? 'Shader mode' : 'Шейдер'}
+        >
+          <option value="realistic">{isEn ? 'Realistic' : 'Реализм'}</option>
+          <option value="cel">{isEn ? 'Cel' : 'Цел'}</option>
+          <option value="gypsum">{isEn ? 'Gypsum' : 'Гипс'}</option>
+        </select>
       </div>
 
       <div

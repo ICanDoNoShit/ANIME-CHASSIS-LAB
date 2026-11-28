@@ -21,6 +21,25 @@ Browser-based 3D human anatomy atlas, inside-out muscle builder, and VRM mannequ
 
 ---
 
+## Screenshots
+
+| Realistic 3D Atlas | Step-by-Step Builder |
+| :---: | :---: |
+| ![Realistic 3D Atlas](./docs/screenshots/atlas.jpg) | ![Step-by-Step Builder](./docs/screenshots/builder.jpg) |
+
+| Organs (Step-by-Step) | 3D Anime Mannequin |
+| :---: | :---: |
+| ![Organs (Step-by-Step)](./docs/screenshots/organs.jpg) | ![3D Anime Mannequin](./docs/screenshots/mannequin.jpg) |
+
+<details>
+<summary>Built-in Guide</summary>
+
+![Built-in Guide](./docs/screenshots/guide.jpg)
+
+</details>
+
+---
+
 ## Modules
 
 | Module | Description |

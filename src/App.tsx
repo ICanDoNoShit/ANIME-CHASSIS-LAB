@@ -75,6 +75,29 @@ export const App: React.FC = () => {
           </button>
         </nav>
 
+        <select
+          className="mobile-nav-select"
+          value={activeTab}
+          onChange={(e) => setActiveTab(e.target.value as AppTab)}
+          aria-label={isEn ? 'Sections' : 'Разделы'}
+        >
+          <option value="atlas">
+            {isEn ? 'Realistic 3D Atlas (Skeleton + Muscles)' : 'Реалистичный 3D-Манекен (Скелет + Мышцы)'}
+          </option>
+          <option value="builder">
+            {isEn ? 'Step-by-Step Builder' : 'Пошаговая сборка (Узлы)'}
+          </option>
+          <option value="organs">
+            {isEn ? 'Organs (Step-by-Step)' : 'Органы (Пошагово)'}
+          </option>
+          <option value="mannequin">
+            {isEn ? '3D Anime Mannequin' : '3D Аниме-Манекен'}
+          </option>
+          <option value="docs">
+            {isEn ? 'Guide' : 'Инструкция'}
+          </option>
+        </select>
+
         <div className="top-nav-actions">
           <a
             className="repo-link"
