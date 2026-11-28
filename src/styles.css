@@ -1116,16 +1116,34 @@ button.step-part-chip.active {
   display: none;
 }
 
+.mobile-hint {
+  display: none;
+}
+
+.mobile-light-toggle {
+  display: none;
+}
+
+.toolbar-sliders-drawer {
+  display: contents;
+}
+
 .mobile-nav-select,
 .mobile-toolbar-select {
   display: none;
-  background: var(--bg-card);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398a4bc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
   color: var(--text-main);
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   font-size: 12.5px;
   font-weight: 600;
   font-family: inherit;
+  white-space: nowrap;
   cursor: pointer;
   outline: none;
 }
@@ -1240,6 +1258,16 @@ button.step-part-chip.active {
   }
 }
 
+@media (max-width: 768px), (pointer: coarse) {
+  .desktop-hint {
+    display: none;
+  }
+
+  .mobile-hint {
+    display: inline;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-tabs {
     display: none;
@@ -1249,7 +1277,15 @@ button.step-part-chip.active {
     display: block;
     order: 3;
     width: 100%;
-    padding: 8px 10px;
+    height: 36px;
+    padding: 0 28px 0 10px;
+  }
+
+  .studio-toolbar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px 8px;
+    padding: 7px 10px;
   }
 
   .desktop-only-chips {
@@ -1258,8 +1294,38 @@ button.step-part-chip.active {
 
   .mobile-toolbar-select {
     display: inline-block;
-    padding: 5px 8px;
+    height: 32px;
+    padding: 0 24px 0 8px;
     font-size: 12px;
+  }
+
+  .mobile-light-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .toolbar-sliders-drawer {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .toolbar-sliders-drawer.open {
+    display: flex;
+  }
+
+  .toolbar-sliders-drawer .toolbar-group {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-sliders-drawer .compact-range {
+    flex: 1;
+    min-width: 110px;
+    width: auto !important;
   }
 
   .pill-btn {

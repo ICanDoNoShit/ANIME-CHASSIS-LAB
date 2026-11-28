@@ -463,10 +463,10 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
 
   // ======================== hand_single (5 steps) ========================
   hand_bones_palm: {
-    shortTitle: 'Wrist & Metacarpals (Palm Trapezoid)',
-    title: 'Step 1: Carpals & Metacarpals',
+    shortTitle: 'Forearm, Wrist & Metacarpals',
+    title: 'Step 1: Forearm (Radius/Ulna), Carpals & Metacarpals',
     attachment:
-      'Eight carpal bones form a compact arched buckle fanning into 5 metacarpal shafts (with the thumb’s 1st metacarpal hinged far lower and freer).',
+      'Radius (thumb side) and ulna (pinky side) meet eight compact carpal bones fanning into 5 metacarpal shafts (with the thumb’s 1st metacarpal hinged far lower and freer).',
     functionDesc:
       'Establishes the cupped palm wedge and curved knuckle arch peaking at the middle finger.',
     howToDraw:
@@ -658,10 +658,10 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
 
   // ======================== foot_single (5 steps) ========================
   foot_bones_arch: {
-    shortTitle: 'Heel, Talus & Metatarsal Arch',
-    title: 'Step 1: Tarsals & Metatarsals (Wedge & Arch)',
+    shortTitle: 'Shin, Heel, Talus & Metatarsals',
+    title: 'Step 1: Shin (Tibia/Fibula), Tarsals & Metatarsals',
     attachment:
-      'The talus locks beneath the ankle hinge, the heel projects backward as a lever, and 5 metatarsals slope forward into a faceted wedge.',
+      'Tibia and fibula clasp the talus in the ankle mortise, the heel projects backward as a lever, and 5 metatarsals slope forward into a faceted wedge.',
     functionDesc:
       'Forms a high medial arch from heel to big toe contrasted against a low flat slope along the pinky edge.',
     howToDraw:

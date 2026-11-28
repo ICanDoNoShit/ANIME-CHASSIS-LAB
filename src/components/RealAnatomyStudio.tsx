@@ -1228,9 +1228,16 @@ export const RealAnatomyStudio: React.FC = () => {
 
           <div className="hud-overlay">
             <div className="hud-pill">
-              {isEn
-                ? 'LMB — Orbit • RMB — Pan • Click — Select • S — Solo on Skeleton • H — Hide'
-                : 'ЛКМ — крутить • ПКМ — сдвиг • Клик — выбрать • S — соло на скелете • H — скрыть'}
+              <span className="desktop-hint">
+                {isEn
+                  ? 'LMB — Orbit • RMB — Pan • Click — Select • S — Solo on Skeleton • H — Hide'
+                  : 'ЛКМ — крутить • ПКМ — сдвиг • Клик — выбрать • S — соло на скелете • H — скрыть'}
+              </span>
+              <span className="mobile-hint">
+                {isEn
+                  ? '1 finger — Orbit • 2 fingers — Zoom/Pan • Tap — Select'
+                  : '1 палец — крутить • 2 пальца — зум/сдвиг • Тап — выбрать'}
+              </span>
             </div>
             {(hiddenIds.length > 0 || explodePercent > 0 || soloBaseIds.length > 0 || halfEcorche || depthLayer !== 'all') && (
               <div className="hud-pill" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

@@ -2,15 +2,15 @@ import { CameraPresetKey } from '../three/toonMaterials';
 
 export type BodyPartModuleId =
   | 'full_body'
+  | 'head_neck'
   | 'torso_front'
   | 'back_shoulders'
-  | 'pelvis_thigh'
-  | 'full_leg_single'
   | 'arm_single'
   | 'hand_single'
+  | 'pelvis_thigh'
+  | 'full_leg_single'
   | 'lower_leg_single'
-  | 'foot_single'
-  | 'head_neck';
+  | 'foot_single';
 
 export interface BuildStep {
   id: string;
@@ -2064,8 +2064,8 @@ export const BODY_PART_MODULES: BodyPartModule[] = [
   // =========================================================================
   {
     id: 'hand_single',
-    title: 'Кисть руки (Крупно: Кости → Мышцы)',
-    subtitle: '1 кисть во весь экран пошагово: запястье-пясть, фаланги пальцев, межкостные, тенар и гипотенар',
+    title: 'Кисть руки (Крупно: Предплечье → Кисть)',
+    subtitle: '1 кисть с костями предплечья для ориентира крепления: лучевая/локтевая, запястье-пясть, фаланги, межкостные, тенар и гипотенар',
     defaultCamera: 'threeQuarter',
     defaultSideMode: 'left',
     allowSideToggle: false,
@@ -2073,13 +2073,15 @@ export const BODY_PART_MODULES: BodyPartModule[] = [
       {
         id: 'hand_bones_palm',
         kind: 'bone',
-        shortTitle: 'Запястье и Пясть (Трапеция ладони)',
-        titleRu: 'Этап 1: Кости запястья и пясти',
-        latinOrEn: 'Left Carpal & Metacarpal bones',
-        boneMatcher: (_id, group, subgroup) =>
-          group === 'Left upper limb' &&
-          (subgroup === 'Carpal bones' || subgroup === 'Metacarpal bones'),
-        attachment: '8 мелких костей запястья образуют плотную арочную «пряжку», от которой лучами расходятся 5 пястных костей (самая подвижная — 1-я у большого пальца).',
+        shortTitle: 'Предплечье, Запястье и Пясть',
+        titleRu: 'Этап 1: Кости предплечья, запястья и пясти',
+        latinOrEn: 'Left Radius, Ulna, Carpal & Metacarpal bones',
+        boneMatcher: (id, group, subgroup) =>
+          id === 'left-radius' ||
+          id === 'left-ulna' ||
+          (group === 'Left upper limb' &&
+            (subgroup === 'Carpal bones' || subgroup === 'Metacarpal bones')),
+        attachment: 'Лучевая (со стороны большого пальца) и локтевая (со стороны мизинца) кости предплечья стыкуются с 8 мелкими костями запястья, от которых лучами расходятся 5 пястных костей.',
         functionDesc: 'Задаёт слегка выгнутую чашей трапецию ладони и линию костяшек, идущую дугой (высшая точка — средний палец).',
         howToDraw: 'Строй ладонь не квадратом, а скошенной слегка изогнутой трапецией/клинком. Отметь дугу костяшек и треугольник схода к запястью.',
         watchOut: 'Выстраивать костяшки 4 пальцев на абсолютно прямой горизонтальной линии.',
@@ -2343,8 +2345,8 @@ export const BODY_PART_MODULES: BodyPartModule[] = [
   // =========================================================================
   {
     id: 'foot_single',
-    title: 'Стопа (Крупно: Кости → Мышцы)',
-    subtitle: '1 стопа во весь экран пошагово: свод и пятка, пальцы, верхняя подушечка, внутренняя арка и подошва',
+    title: 'Стопа (Крупно: Голень → Стопа)',
+    subtitle: '1 стопа с костями голени для ориентира лодыжек: большеберцовая/малоберцовая, свод и пятка, пальцы, подушечка и подошва',
     defaultCamera: 'threeQuarter',
     defaultSideMode: 'left',
     allowSideToggle: false,
@@ -2352,17 +2354,15 @@ export const BODY_PART_MODULES: BodyPartModule[] = [
       {
         id: 'foot_bones_arch',
         kind: 'bone',
-        shortTitle: 'Пятка, Таранная и Плюсна (Свод)',
-        titleRu: 'Этап 1: Кости предплюсны и плюсны (Клин и Свод)',
-        latinOrEn: 'Left Tarsals & Metatarsals',
+        shortTitle: 'Голень, Пятка, Таранная и Плюсна',
+        titleRu: 'Этап 1: Кости голени, предплюсны и плюсны',
+        latinOrEn: 'Left Tibia, Fibula, Tarsals & Metatarsals',
         boneMatcher: (id, group, subgroup) =>
           group === 'Left lower limb' &&
           id !== 'left-femur' &&
           id !== 'left-patella' &&
-          id !== 'left-tibia' &&
-          id !== 'left-fibula' &&
           subgroup !== 'Phalanges of the foot',
-        attachment: 'Таранная кость садится сверху как замок лодыжки; пяточная уходит назад рычагом, а 5 костей плюсны строят наклонный клин к полу.',
+        attachment: 'Большеберцовая и малоберцовая кости голени охватывают таранную кость «вилкой» лодыжек; пяточная уходит назад рычагом, а 5 костей плюсны строят наклонный клин к полу.',
         functionDesc: 'Образует высокий внутренний свод-арку (от пятки к большому пальцу) и плоский низкий склон снаружи к мизинцу.',
         howToDraw: 'Представляй основу стопы гранёным клином: высокий гребень подъёма внутри и почти ровная пологая грань снаружи.',
         watchOut: 'Делать стопу одинаковой высоты с внутренней и внешней стороны.',
@@ -2634,3 +2634,20 @@ export const BODY_PART_MODULES: BodyPartModule[] = [
     ],
   },
 ];
+
+const MODULE_DISPLAY_ORDER: BodyPartModuleId[] = [
+  'full_body',
+  'head_neck',
+  'torso_front',
+  'back_shoulders',
+  'arm_single',
+  'hand_single',
+  'pelvis_thigh',
+  'full_leg_single',
+  'lower_leg_single',
+  'foot_single',
+];
+
+BODY_PART_MODULES.sort(
+  (a, b) => MODULE_DISPLAY_ORDER.indexOf(a.id) - MODULE_DISPLAY_ORDER.indexOf(b.id)
+);

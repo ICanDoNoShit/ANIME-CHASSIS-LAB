@@ -1284,12 +1284,23 @@ export const AnimeMannequinStudio: React.FC = () => {
           )}
           <div className="hud-overlay">
             <div className="hud-pill">
-              {!isPosable
-                ? isEn
-                  ? 'Static 3D Study Sculpt • LMB — Orbit • RMB — Pan • Scroll — Zoom • Use Light & Shader toolbar above'
-                  : 'Статичный 3D-скульпт • ЛКМ — крутить • ПКМ — сдвиг • Используй свет и шейдер (Cel / Gypsum) сверху'
-                : selectedMeta
-                  ? `${isEn ? 'Selected' : 'Выбрано'}: ${getJointLabel(selectedMeta, lang)} • ${
+              {!isPosable ? (
+                <>
+                  <span className="desktop-hint">
+                    {isEn
+                      ? 'Static 3D Study Sculpt • LMB — Orbit • RMB — Pan • Scroll — Zoom • Use Light & Shader toolbar above'
+                      : 'Статичный 3D-скульпт • ЛКМ — крутить • ПКМ — сдвиг • Используй свет и шейдер (Cel / Gypsum) сверху'}
+                  </span>
+                  <span className="mobile-hint">
+                    {isEn
+                      ? '1 finger — Orbit • 2 fingers — Zoom/Pan • Use Angle, Shader & Light above'
+                      : '1 палец — крутить • 2 пальца — зум/сдвиг • Ракурс, шейдер и свет сверху'}
+                  </span>
+                </>
+              ) : selectedMeta ? (
+                <>
+                  <span className="desktop-hint">
+                    {`${isEn ? 'Selected' : 'Выбрано'}: ${getJointLabel(selectedMeta, lang)} • ${
                       manipMode === 'ik' && selectedMeta.ikLimb
                         ? isEn
                           ? 'Drag 3D arrows (Del — reset joint, Esc — deselect)'
@@ -1297,10 +1308,34 @@ export const AnimeMannequinStudio: React.FC = () => {
                         : isEn
                           ? 'Drag colored rotation rings directly on model (Del — reset joint, Esc — deselect)'
                           : 'Крути за цветные кольца прямо на модели (Del — сброс кости, Esc — снять выделение)'
-                    }`
-                  : isEn
-                    ? 'Click any colored joint dot on the mannequin to pose directly in 3D • H — hide handles'
-                    : 'Кликни по любой цветной точке на манекене, чтобы крутить сустав прямо в 3D • H — скрыть точки'}
+                    }`}
+                  </span>
+                  <span className="mobile-hint">
+                    {`${isEn ? 'Selected' : 'Выбрано'}: ${getJointLabel(selectedMeta, lang)} • ${
+                      manipMode === 'ik' && selectedMeta.ikLimb
+                        ? isEn
+                          ? 'Drag 3D arrows directly on model'
+                          : 'Тяни 3D-стрелки прямо на модели'
+                        : isEn
+                          ? 'Drag colored rings directly on model'
+                          : 'Тяни цветные кольца прямо на модели'
+                    }`}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="desktop-hint">
+                    {isEn
+                      ? 'Click any colored joint dot on the mannequin to pose directly in 3D • H — hide handles'
+                      : 'Кликни по любой цветной точке на манекене, чтобы крутить сустав прямо в 3D • H — скрыть точки'}
+                  </span>
+                  <span className="mobile-hint">
+                    {isEn
+                      ? 'Tap any colored dot to pose • 1 finger — Orbit • 2 fingers — Zoom'
+                      : 'Тапни по цветной точке для позы • 1 палец — крутить • 2 пальца — зум'}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>

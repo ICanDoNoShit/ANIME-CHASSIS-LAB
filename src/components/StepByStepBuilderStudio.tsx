@@ -87,7 +87,7 @@ export const StepByStepBuilderStudio: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hasLoadError, setHasLoadError] = useState<boolean>(false);
 
-  const [moduleId, setModuleId] = useState<BodyPartModuleId>('torso_front');
+  const [moduleId, setModuleId] = useState<BodyPartModuleId>('head_neck');
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [highlightCurrent, setHighlightCurrent] = useState<boolean>(true);
   const [xrayPreviousMuscles, setXrayPreviousMuscles] = useState<boolean>(false);

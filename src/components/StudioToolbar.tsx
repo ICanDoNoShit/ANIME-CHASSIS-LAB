@@ -46,6 +46,7 @@ export const StudioToolbar: React.FC<StudioToolbarProps> = ({
 }) => {
   const { isEn } = useLanguage();
   const [activeAngle, setActiveAngle] = useState<CameraPresetKey>('front');
+  const [mobileLightOpen, setMobileLightOpen] = useState<boolean>(false);
 
   return (
     <div className="studio-toolbar">
@@ -123,61 +124,15 @@ export const StudioToolbar: React.FC<StudioToolbarProps> = ({
         </select>
       </div>
 
-      <div
-        className="toolbar-group"
-        title={
-          isEn
-            ? 'Camera perspective (FOV): 18° flat telephoto portrait, 75° dynamic action'
-            : 'Перспектива камеры (FOV): 18° плоский портрет, 75° динамичный экшен'
-        }
+      <button
+        type="button"
+        className={`btn-action small mobile-light-toggle ${mobileLightOpen ? 'primary' : ''}`}
+        onClick={() => setMobileLightOpen((o) => !o)}
+        aria-expanded={mobileLightOpen}
       >
-        <Eye size={14} color="#34d399" />
-        <span className="toolbar-label">{isEn ? `Action FOV (${fov}°):` : `Экшен FOV (${fov}°):`}</span>
-        <input
-          type="range"
-          className="compact-range"
-          min={18}
-          max={85}
-          value={fov}
-          onChange={(e) => onFovChange(Number(e.target.value))}
-        />
-      </div>
-
-      <div
-        className="toolbar-group"
-        title={isEn ? 'Rotate light source around the model' : 'Поворот источника света вокруг модели'}
-      >
-        <Sun size={14} color="#fbbf24" />
-        <span className="toolbar-label">
-          {isEn ? `Light (${lightAzimuth}° / ${lightElevation}°):` : `Свет (${lightAzimuth}° / ${lightElevation}°):`}
-        </span>
-        <input
-          type="range"
-          className="compact-range"
-          min={0}
-          max={360}
-          value={lightAzimuth}
-          onChange={(e) => onLightAzimuthChange(Number(e.target.value))}
-          aria-label={isEn ? 'Light azimuth' : 'Азимут света'}
-        />
-        <input
-          type="range"
-          className="compact-range"
-          min={-60}
-          max={85}
-          value={lightElevation}
-          onChange={(e) => onLightElevationChange(Number(e.target.value))}
-          aria-label={isEn ? 'Light elevation' : 'Высота света'}
-        />
-        <label className="toolbar-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
-          <input
-            type="checkbox"
-            checked={rimLight}
-            onChange={(e) => onRimLightChange(e.target.checked)}
-          />
-          {isEn ? 'Rim Light' : 'Контровой'}
-        </label>
-      </div>
+        <Sun size={13} color="#fbbf24" />
+        <span>{isEn ? 'Light / FOV' : 'Свет / FOV'}</span>
+      </button>
 
       {onToggleFullscreen && (
         <button
@@ -192,9 +147,70 @@ export const StudioToolbar: React.FC<StudioToolbarProps> = ({
           }
         >
           {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-          {isFullscreen ? (isEn ? 'Exit Full (F)' : 'Свернуть (F)') : isEn ? 'Fullscreen (F)' : 'На весь экран (F)'}
+          <span>
+            {isFullscreen ? (isEn ? 'Exit Full' : 'Свернуть') : isEn ? 'Fullscreen' : 'На весь экран'}
+            <span className="desktop-hint"> (F)</span>
+          </span>
         </button>
       )}
+
+      <div className={`toolbar-sliders-drawer ${mobileLightOpen ? 'open' : ''}`}>
+        <div
+          className="toolbar-group"
+          title={
+            isEn
+              ? 'Camera perspective (FOV): 18° flat telephoto portrait, 75° dynamic action'
+              : 'Перспектива камеры (FOV): 18° плоский портрет, 75° динамичный экшен'
+          }
+        >
+          <Eye size={14} color="#34d399" />
+          <span className="toolbar-label">{isEn ? `Action FOV (${fov}°):` : `Экшен FOV (${fov}°):`}</span>
+          <input
+            type="range"
+            className="compact-range"
+            min={18}
+            max={85}
+            value={fov}
+            onChange={(e) => onFovChange(Number(e.target.value))}
+          />
+        </div>
+
+        <div
+          className="toolbar-group"
+          title={isEn ? 'Rotate light source around the model' : 'Поворот источника света вокруг модели'}
+        >
+          <Sun size={14} color="#fbbf24" />
+          <span className="toolbar-label">
+            {isEn ? `Light (${lightAzimuth}° / ${lightElevation}°):` : `Свет (${lightAzimuth}° / ${lightElevation}°):`}
+          </span>
+          <input
+            type="range"
+            className="compact-range"
+            min={0}
+            max={360}
+            value={lightAzimuth}
+            onChange={(e) => onLightAzimuthChange(Number(e.target.value))}
+            aria-label={isEn ? 'Light azimuth' : 'Азимут света'}
+          />
+          <input
+            type="range"
+            className="compact-range"
+            min={-60}
+            max={85}
+            value={lightElevation}
+            onChange={(e) => onLightElevationChange(Number(e.target.value))}
+            aria-label={isEn ? 'Light elevation' : 'Высота света'}
+          />
+          <label className="toolbar-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={rimLight}
+              onChange={(e) => onRimLightChange(e.target.checked)}
+            />
+            {isEn ? 'Rim Light' : 'Контровой'}
+          </label>
+        </div>
+      </div>
     </div>
   );
 };

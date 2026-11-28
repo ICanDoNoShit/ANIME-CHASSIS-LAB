@@ -34,16 +34,16 @@ export const STEP_MODULES_EN: Record<BodyPartModuleId, ModuleEnText> = {
     subtitle: 'One full arm close-up — every head, flexor, and extensor added individually',
   },
   hand_single: {
-    title: 'Hand Close-Up (Bones → Muscles)',
-    subtitle: 'Single hand framed full-screen: carpals/metacarpals, phalanges, interossei, thenar & hypothenar',
+    title: 'Hand Close-Up (Forearm → Hand)',
+    subtitle: 'Single hand with radius & ulna anchors: wrist joint, carpals/metacarpals, phalanges, interossei, thenar & hypothenar',
   },
   lower_leg_single: {
     title: 'Lower Leg, Knee & Foot',
     subtitle: 'One lower leg close-up: knee hinge, soleus, calf heart, Achilles, shin & foot',
   },
   foot_single: {
-    title: 'Foot Close-Up (Bones → Muscles)',
-    subtitle: 'Single foot framed full-screen: heel & arch wedge, toes, dorsal pad, inner arch & sole',
+    title: 'Foot Close-Up (Shin → Foot)',
+    subtitle: 'Single foot with tibia & fibula anchors: ankle mortise, heel & arch wedge, toes, dorsal pad, inner arch & sole',
   },
   head_neck: {
     title: 'Head & Neck',
