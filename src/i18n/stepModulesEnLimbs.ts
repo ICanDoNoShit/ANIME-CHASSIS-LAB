@@ -461,7 +461,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
     watchOut: 'Drawing the palm as a stiff flat board with zero center hollow.',
   },
 
-  // ======================== hand_single (5 steps) ========================
+  // ======================== hand_single (9 steps) ========================
   hand_bones_palm: {
     shortTitle: 'Forearm, Wrist & Metacarpals',
     title: 'Step 1: Forearm (Radius/Ulna), Carpals & Metacarpals',
@@ -484,9 +484,53 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
       'Use clean proportions: middle finger ≈ palm length; each phalanx steps shorter distally (~1 : 0.6 : 0.4).',
     watchOut: 'Drawing uniform sausage thickness or curling fingers strictly parallel.',
   },
+  hand_forearm_deep_flexors: {
+    shortTitle: 'Forearm: Deep Flexors into Palm',
+    title: 'Step 3: Deep Finger Flexors & Pronator Quadratus',
+    attachment:
+      'Lie along the anterior radius and ulna and thread long tendons straight through the carpal tunnel into the palm and fingertips.',
+    functionDesc:
+      'Curl all finger joints into a fist; muscle bellies taper sharply into tight tendon cords across the flat wrist.',
+    howToDraw:
+      'Show the forearm mass narrowing abruptly into a flat wrist while tendons pull into the center of the palm.',
+    watchOut: 'Detaching the hand as if fingers curled solely from intrinsic palm muscles.',
+  },
+  hand_forearm_sup_flexors: {
+    shortTitle: 'Forearm: Superficial Wrist Flexors',
+    title: 'Step 4: Wrist Flexors & Palmaris Longus',
+    attachment:
+      'Blanket the anterior forearm and anchor directly onto the carpal bones and central palmar fascia.',
+    functionDesc:
+      'Flex and tilt the entire wrist; sharp longitudinal tendon cords pop out cleanly along the inner wrist center.',
+    howToDraw:
+      'Indicate 1–2 crisp central wrist tendons crossing directly into the heel of the palm.',
+    watchOut: 'Drawing the inner wrist transition as a smooth featureless pipe.',
+  },
+  hand_forearm_thumb_ext: {
+    shortTitle: 'Forearm: Oblique Thumb Tendons',
+    title: 'Step 5: Deep Thumb Extensors (Snuffbox)',
+    attachment:
+      'Emerge from the lower third of the forearm and step diagonally across the radius straight onto the thumb base and phalanges.',
+    functionDesc:
+      'Bridge the outer forearm ridge directly to the thumb, forming an angled bump above the wrist and the anatomical snuffbox tendons.',
+    howToDraw:
+      'Always bridge the oblique tendon band from forearm onto the back of the thumb to tie forearm and hand together.',
+    watchOut: 'Skipping this diagonal forearm-to-thumb crossover.',
+  },
+  hand_forearm_extensors: {
+    shortTitle: 'Forearm: Dorsal Extensors to Knuckles',
+    title: 'Step 6: Dorsal Wrist & Finger Extensors',
+    attachment:
+      'Run down the outer/back forearm, pass beneath the wrist retinaculum, and fan across the back of the hand to the knuckles.',
+    functionDesc:
+      'Extend wrist and fingers; appear across the back of the hand as radiating tendon cords heading to knuckles 2–5.',
+    howToDraw:
+      'Trace radiating extensor tendons fanning from mid-wrist across the back of the hand to each knuckle.',
+    watchOut: 'Treating the back of the hand as a smooth pad disconnected from forearm muscles.',
+  },
   hand_interossei: {
     shortTitle: 'Interossei & Thumb Web',
-    title: 'Step 3: Dorsal Interossei & First Web Cushion',
+    title: 'Step 7: Dorsal Interossei & First Web Cushion',
     attachment:
       'Fill all gaps between the 5 metacarpals; the 1st dorsal interosseous builds a fleshy triangle between thumb and index metacarpals.',
     functionDesc:
@@ -497,7 +541,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
   },
   hand_thenar: {
     shortTitle: 'Thumb Teardrop Pad (Thenar)',
-    title: 'Step 4: Thenar Eminence',
+    title: 'Step 8: Thenar Eminence',
     attachment:
       'Blanket the 1st metacarpal with a broad teardrop cushion from wrist center to thumb base, bridged by adductor pollicis.',
     functionDesc: 'Provides clamping strength and forms the dominant curved mass of the anterior palm.',
@@ -507,7 +551,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
   },
   hand_hypothenar: {
     shortTitle: 'Pinky Edge (Hypothenar — Finale)',
-    title: 'Step 5: Hypothenar Eminence',
+    title: 'Step 9: Hypothenar Eminence',
     attachment:
       'Stretches as a sleek longitudinal pad from the pisiform wrist bone along the outer pinky palm border to the 5th knuckle.',
     functionDesc:
@@ -656,7 +700,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
     watchOut: 'Drawing 5 identical straight fingers instead of a tapered stepped toe cascade.',
   },
 
-  // ======================== foot_single (5 steps) ========================
+  // ======================== foot_single (9 steps) ========================
   foot_bones_arch: {
     shortTitle: 'Shin, Heel, Talus & Metatarsals',
     title: 'Step 1: Shin (Tibia/Fibula), Tarsals & Metatarsals',
@@ -678,9 +722,53 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
       'Separate the big straight hallux clearly from the unified stepped fan of the 4 lesser toes.',
     watchOut: 'Drawing 5 long finger-like toes splayed out symmetrically.',
   },
+  foot_shin_deep_flexors: {
+    shortTitle: 'Shin: Deep Flexors under Arch',
+    title: 'Step 3: Deep Posterior Shin & Toe Flexors',
+    attachment:
+      'Rest deep along the posterior tibia and fibula and hook behind the INNER ankle bone straight beneath the arch and toes.',
+    functionDesc:
+      'Suspend the foot arch from below like a sling and curl toes downward during push-off.',
+    howToDraw:
+      'Show the soft tendon bridge wrapping cleanly behind the inner ankle malleolus into the arch hollow.',
+    watchOut: 'Leaving an empty skeletal gap directly beneath the inner ankle.',
+  },
+  foot_shin_calf_achilles: {
+    shortTitle: 'Shin: Calf & Achilles into Heel',
+    title: 'Step 4: Soleus, Gastrocnemius & Achilles Tendon',
+    attachment:
+      'Lower-leg calf muscles funnel down into the thick Achilles tendon and anchor directly onto the back of the heel bone.',
+    functionDesc:
+      'Main plantarflexion lever; forms a crisp vertical silhouette line behind the ankle above the heel.',
+    howToDraw:
+      'Taper the calf down into the tight Achilles cord landing cleanly onto the heel, carving hollows behind both ankles.',
+    watchOut: 'Dropping bulky calf bellies straight onto the heel without a tendon stalk.',
+  },
+  foot_shin_anterior: {
+    shortTitle: 'Shin: Anterior Tendons onto Instep',
+    title: 'Step 5: Tibialis Anterior & Long Toe Extensors',
+    attachment:
+      'Run down the front shin beside the tibia crest, bend sharply across the front ankle fold onto the inner arch and all 5 toes.',
+    functionDesc:
+      'Pull the toes and foot upward; sharp tendons bowstring cleanly across the front of the ankle and instep.',
+    howToDraw:
+      'Draw crisp ~90° tendon cords crossing the front ankle crease toward the big toe and 2–5 toes.',
+    watchOut: 'Merging the front shin and dorsal foot without an ankle crease tendon turn.',
+  },
+  foot_shin_fibularis: {
+    shortTitle: 'Shin: Fibularis behind Outer Ankle',
+    title: 'Step 6: Fibularis Longus, Brevis & Tertius',
+    attachment:
+      'Descend along the lateral fibula, hook behind the OUTER ankle malleolus, and anchor onto the 5th metatarsal base and sole.',
+    functionDesc:
+      'Lock lateral balance and tie the outer lower leg contour smoothly around the outer ankle into the foot’s outer rim.',
+    howToDraw:
+      'Connect the lateral shin contour behind the outer ankle bone toward the stepped flare at the 5th metatarsal base.',
+    watchOut: 'Floating the outer ankle bone as a detached marble with no lateral tendon link.',
+  },
   foot_dorsal: {
     shortTitle: 'Instep Pad (Short Extensors)',
-    title: 'Step 3: Soft Dorsal Foot Cushion',
+    title: 'Step 7: Soft Dorsal Foot Cushion',
     attachment:
       'Rests on the outer dorsal arch right in front of the outer ankle, sending fine tendons to toes 1–4.',
     functionDesc: 'Softens the step from ankle onto the outer instep in side and top views.',
@@ -690,7 +778,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
   },
   foot_medial: {
     shortTitle: 'Inner Arch & Big Toe',
-    title: 'Step 4: Medial Arch & Hallux Muscles',
+    title: 'Step 8: Medial Arch & Hallux Muscles',
     attachment:
       'Runs as a fleshy cushion all along the inner border from heel into the big-toe ball.',
     functionDesc: 'Shapes the lifted inner arch and thick pad beneath the first metatarsal head.',
@@ -700,7 +788,7 @@ export const STEP_ITEMS_EN_LIMBS: Record<string, StepEnText> = {
   },
   foot_plantar: {
     shortTitle: 'Outer Edge & Sole (Finale)',
-    title: 'Step 5: Lateral Support & Plantar Sole',
+    title: 'Step 9: Lateral Support & Plantar Sole',
     attachment:
       'Outer abductor pads the pinky edge from heel to 5th toe while plantar muscles cushion the sole beneath.',
     functionDesc: 'Rest the entire outer edge flush on the floor in contrast to the lifted inner arch.',

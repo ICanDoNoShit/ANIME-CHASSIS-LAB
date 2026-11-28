@@ -35,7 +35,7 @@ export const STEP_MODULES_EN: Record<BodyPartModuleId, ModuleEnText> = {
   },
   hand_single: {
     title: 'Hand Close-Up (Forearm → Hand)',
-    subtitle: 'Single hand with radius & ulna anchors: wrist joint, carpals/metacarpals, phalanges, interossei, thenar & hypothenar',
+    subtitle: 'Forearm + hand linked (9 steps): bones, deep/superficial flexors, extensors, interossei, thenar & hypothenar',
   },
   lower_leg_single: {
     title: 'Lower Leg, Knee & Foot',
@@ -43,7 +43,7 @@ export const STEP_MODULES_EN: Record<BodyPartModuleId, ModuleEnText> = {
   },
   foot_single: {
     title: 'Foot Close-Up (Shin → Foot)',
-    subtitle: 'Single foot with tibia & fibula anchors: ankle mortise, heel & arch wedge, toes, dorsal pad, inner arch & sole',
+    subtitle: 'Shin + foot linked (9 steps): bones, deep flexors, calf & Achilles, anterior/fibularis tendons, dorsal pad & sole',
   },
   head_neck: {
     title: 'Head & Neck',
