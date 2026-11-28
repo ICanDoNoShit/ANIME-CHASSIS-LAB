@@ -41,6 +41,7 @@ body,
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -204,14 +205,6 @@ body,
   }
 }
 
-@media (max-width: 960px) {
-  .studio-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 440px auto;
-    overflow-y: auto;
-  }
-}
-
 .sidebar {
   background: var(--bg-panel);
   border-right: 1px solid var(--border);
@@ -254,6 +247,7 @@ button:focus-visible {
   z-index: 100;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
 }
 
 .canvas-host {
@@ -261,6 +255,8 @@ button:focus-visible {
   min-height: 0;
   position: relative;
   overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
 }
 
 .canvas-host canvas {
@@ -1118,4 +1114,212 @@ button.step-part-chip.active {
 
 .joint-details-box summary::-webkit-details-marker {
   display: none;
+}
+
+/* ---------------- Responsive Mobile & Tablet Layout ---------------- */
+@media (max-width: 960px) {
+  .top-nav {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .top-nav-actions {
+    order: 2;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-tabs::-webkit-scrollbar,
+  .studio-toolbar::-webkit-scrollbar,
+  .pose-toolbar-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .studio-layout {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .viewport-wrap {
+    order: -1;
+    flex: 0 0 auto;
+    height: 56vh;
+    height: 56dvh;
+    min-height: 360px;
+    max-height: 540px;
+  }
+
+  .viewport-wrap.viewport-fullscreen {
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+  }
+
+  .sidebar {
+    order: 1;
+    overflow-y: visible;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .sidebar-right {
+    order: 2;
+    overflow-y: visible;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .studio-toolbar,
+  .pose-toolbar-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 7px 10px;
+    gap: 10px;
+  }
+
+  .toolbar-group,
+  .studio-toolbar > .btn-action {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .pill-btn {
+    padding: 9px 11px;
+    min-height: 36px;
+  }
+
+  .btn-chip {
+    padding: 6px 9px;
+  }
+
+  .btn-action {
+    min-height: 34px;
+  }
+
+  .muscle-mini-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .step-timeline-item {
+    padding: 8px 9px;
+    min-height: 36px;
+  }
+
+  .list-scroll {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 680px) {
+  .stepper-bar {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .stepper-progress-wrap {
+    min-width: 0;
+  }
+
+  .stepper-progress-label {
+    font-size: 10.5px;
+    gap: 6px;
+  }
+
+  .hud-overlay {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hud-top-overlay {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    font-size: 10.5px;
+    padding: 5px 8px;
+    max-width: 100%;
+  }
+
+  .guide-page {
+    padding: 14px 12px 28px;
+  }
+
+  .guide-header h1 {
+    font-size: 18px;
+  }
+
+  .doc-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-badge {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .brand-title {
+    font-size: 13px;
+  }
+
+  .repo-link {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+
+  .top-nav-actions {
+    gap: 6px;
+  }
 }
