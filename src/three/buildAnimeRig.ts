@@ -789,7 +789,7 @@ export function buildAnimeRig(
   const deg = THREE.MathUtils.degToRad;
   const worldPos = new THREE.Vector3();
 
-  const jointObjects: Record<EditableJointId, THREE.Object3D> = {
+  const jointObjects: Partial<Record<EditableJointId, THREE.Object3D>> = {
     hips: pelvisPivot,
     spine: spinePivot,
     chest: thoraxPivot,
@@ -877,7 +877,8 @@ export function buildAnimeRig(
   groundToFloor();
   const standingQuats: Record<string, THREE.Quaternion> = {};
   for (const j of EDITABLE_JOINTS) {
-    standingQuats[j.id] = jointObjects[j.id].quaternion.clone();
+    const obj = jointObjects[j.id];
+    if (obj) standingQuats[j.id] = obj.quaternion.clone();
   }
 
   const applyPose = (pose: PoseState, autoClavicle: boolean, groundMode: 'feet' | 'none' = 'feet') => {
@@ -904,13 +905,17 @@ export function buildAnimeRig(
   const mirrorCurrentPose = () => {
     pelvisPivot.position.x = -pelvisPivot.position.x;
     (['hips', 'spine', 'chest', 'neck', 'head'] as EditableJointId[]).forEach((id) => {
-      jointObjects[id].quaternion.copy(mirrorQuat(jointObjects[id].quaternion));
+      const obj = jointObjects[id];
+      if (obj) obj.quaternion.copy(mirrorQuat(obj.quaternion));
     });
     for (const [lId, rId] of PAIRS) {
-      const lCopy = jointObjects[lId].quaternion.clone();
-      const rCopy = jointObjects[rId].quaternion.clone();
-      jointObjects[lId].quaternion.copy(mirrorQuat(rCopy));
-      jointObjects[rId].quaternion.copy(mirrorQuat(lCopy));
+      const lObj = jointObjects[lId];
+      const rObj = jointObjects[rId];
+      if (!lObj || !rObj) continue;
+      const lCopy = lObj.quaternion.clone();
+      const rCopy = rObj.quaternion.clone();
+      lObj.quaternion.copy(mirrorQuat(rCopy));
+      rObj.quaternion.copy(mirrorQuat(lCopy));
     }
     updateGuides();
   };
@@ -918,12 +923,17 @@ export function buildAnimeRig(
   const mirrorSelectedSide = (id: EditableJointId) => {
     const meta = EDITABLE_JOINTS.find((j) => j.id === id);
     if (!meta?.mirrorPair) return;
-    jointObjects[meta.mirrorPair].quaternion.copy(mirrorQuat(jointObjects[id].quaternion));
+    const src = jointObjects[id];
+    const dst = jointObjects[meta.mirrorPair];
+    if (!src || !dst) return;
+    dst.quaternion.copy(mirrorQuat(src.quaternion));
     updateGuides();
   };
 
   const resetJoint = (id: EditableJointId) => {
-    jointObjects[id].quaternion.copy(standingQuats[id] ?? new THREE.Quaternion());
+    const obj = jointObjects[id];
+    if (!obj) return;
+    obj.quaternion.copy(standingQuats[id] ?? new THREE.Quaternion());
     if (id === 'hips') {
       pelvisPivot.position.set(0, pelvisCenterY, 0);
       groundToFloor();
@@ -935,7 +945,9 @@ export function buildAnimeRig(
   const captureSnapshot = (): PoseSnapshot => {
     const quats: Record<string, [number, number, number, number]> = {};
     for (const j of EDITABLE_JOINTS) {
-      const q = jointObjects[j.id].quaternion;
+      const obj = jointObjects[j.id];
+      if (!obj) continue;
+      const q = obj.quaternion;
       quats[j.id] = [q.x, q.y, q.z, q.w];
     }
     return {
@@ -947,8 +959,9 @@ export function buildAnimeRig(
   const restoreSnapshot = (snap: PoseSnapshot) => {
     pelvisPivot.position.set(snap.hipsPos[0], snap.hipsPos[1], snap.hipsPos[2]);
     for (const j of EDITABLE_JOINTS) {
+      const obj = jointObjects[j.id];
       const q = snap.quats[j.id];
-      if (q) jointObjects[j.id].quaternion.set(q[0], q[1], q[2], q[3]);
+      if (obj && q) obj.quaternion.set(q[0], q[1], q[2], q[3]);
     }
     updateGuides();
   };

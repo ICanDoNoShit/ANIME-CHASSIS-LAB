@@ -20,6 +20,7 @@ import {
   RefreshCw,
   Download,
   FolderOpen,
+  Hand,
 } from 'lucide-react';
 import { StudioToolbar } from './StudioToolbar';
 import {
@@ -41,6 +42,7 @@ import {
 import {
   EDITABLE_JOINTS,
   EditableJointId,
+  FingerNameKey,
   JOINT_META_BY_ID,
   PoseSnapshot,
   getJointLabel,
@@ -141,6 +143,7 @@ export const AnimeMannequinStudio: React.FC = () => {
   const { lang, isEn } = useLanguage();
 
   const [cameraFocus, setCameraFocus] = useState<CameraFocusTarget>('body');
+  const [handRefMode, setHandRefMode] = useState<'off' | 'left' | 'right'>('off');
   const [handSide, setHandSide] = useState<'both' | 'left' | 'right'>('both');
   const [handPresetId, setHandPresetId] = useState<string>(HAND_GESTURE_PRESETS[0].id);
   const [fingerState, setFingerState] = useState<FingerCurlState>(HAND_GESTURE_PRESETS[0].state);
@@ -214,6 +217,10 @@ export const AnimeMannequinStudio: React.FC = () => {
   showJointHandlesRef.current = showJointHandles;
   const poleSwivelRef = useRef<number>(poleSwivel);
   poleSwivelRef.current = poleSwivel;
+  const handRefModeRef = useRef<'off' | 'left' | 'right'>(handRefMode);
+  handRefModeRef.current = handRefMode;
+  const cameraFocusRef = useRef<CameraFocusTarget>(cameraFocus);
+  cameraFocusRef.current = cameraFocus;
 
   // Persist custom poses in localStorage
   useEffect(() => {
@@ -398,13 +405,20 @@ export const AnimeMannequinStudio: React.FC = () => {
     handlesGroup.renderOrder = 25;
     scene.add(handlesGroup);
 
+    const sphereGeoFinger = new THREE.SphereGeometry(0.0085, 10, 10);
     const sphereGeoSmall = new THREE.SphereGeometry(0.021, 14, 12);
     const sphereGeoMain = new THREE.SphereGeometry(0.026, 14, 12);
     const ikDiamondGeo = new THREE.OctahedronGeometry(0.032, 0);
     const handleMats: THREE.MeshBasicMaterial[] = [];
 
     for (const j of EDITABLE_JOINTS) {
-      const geo = j.ikLimb ? ikDiamondGeo : j.group === 'torso' ? sphereGeoMain : sphereGeoSmall;
+      const geo = j.isFinger
+        ? sphereGeoFinger
+        : j.ikLimb
+          ? ikDiamondGeo
+          : j.group === 'torso'
+            ? sphereGeoMain
+            : sphereGeoSmall;
       const mat = new THREE.MeshBasicMaterial({
         color: new THREE.Color(j.colorHex),
         transparent: true,
@@ -504,6 +518,15 @@ export const AnimeMannequinStudio: React.FC = () => {
         const sel = selectedJointRef.current;
         const hov = hoveredJointRef.current;
         const isIk = manipModeRef.current === 'ik';
+        const refSide = handRefModeRef.current;
+        const activeFingerSide =
+          refSide !== 'off'
+            ? refSide
+            : cameraFocusRef.current === 'leftHand'
+              ? 'left'
+              : cameraFocusRef.current === 'rightHand'
+                ? 'right'
+                : null;
         for (const [jId, mesh] of handleMeshesRef.current.entries()) {
           const bone = activeRig.getJointObject(jId);
           if (!bone) {
@@ -511,6 +534,19 @@ export const AnimeMannequinStudio: React.FC = () => {
             continue;
           }
           const meta = JOINT_META_BY_ID[jId];
+          if (meta.isFinger) {
+            if (meta.fingerSide !== activeFingerSide) {
+              mesh.visible = false;
+              continue;
+            }
+          } else if (refSide !== 'off') {
+            const allowedWrist = refSide === 'left' ? 'leftHand' : 'rightHand';
+            const allowedElbow = refSide === 'left' ? 'leftLowerArm' : 'rightLowerArm';
+            if (jId !== allowedWrist && jId !== allowedElbow) {
+              mesh.visible = false;
+              continue;
+            }
+          }
           mesh.visible = true;
           bone.getWorldPosition(tmpWorld);
           mesh.position.copy(tmpWorld);
@@ -546,6 +582,7 @@ export const AnimeMannequinStudio: React.FC = () => {
       transform.dispose();
       controls.dispose();
       vrmRigRef.current?.dispose();
+      sphereGeoFinger.dispose();
       sphereGeoSmall.dispose();
       sphereGeoMain.dispose();
       ikDiamondGeo.dispose();
@@ -581,7 +618,12 @@ export const AnimeMannequinStudio: React.FC = () => {
     const meta = JOINT_META_BY_ID[selectedJoint];
     rig.root.updateMatrixWorld(true);
 
-    if (manipMode === 'ik' && meta.ikLimb) {
+    if (meta.isFinger) {
+      transform.setMode('rotate');
+      transform.setSpace('local');
+      transform.setSize(0.22);
+      transform.attach(bone);
+    } else if (manipMode === 'ik' && meta.ikLimb) {
       bone.getWorldPosition(ikDummy.position);
       transform.setMode('translate');
       transform.setSpace('world');
@@ -661,6 +703,7 @@ export const AnimeMannequinStudio: React.FC = () => {
     transformRef.current?.detach();
     setSelectedJoint(null);
     setHoveredJoint(null);
+    setHandRefMode('off');
     setCameraFocus('body');
     if (vrmRigRef.current) {
       container.remove(vrmRigRef.current.root);
@@ -762,15 +805,18 @@ export const AnimeMannequinStudio: React.FC = () => {
     controlsRef.current.update();
   };
 
-  const focusCameraOn = (target: CameraFocusTarget) => {
+  const focusCameraOn = (target: CameraFocusTarget, overrideDist?: number) => {
     setCameraFocus(target);
+    if (target !== 'leftHand' && target !== 'rightHand') {
+      setHandRefMode('off');
+    }
     const camera = cameraRef.current;
     const controls = controlsRef.current;
     const rig = getActiveRig();
     if (!camera || !controls) return;
 
     const newTarget = new THREE.Vector3(0, 0.92, 0);
-    let dist = rig?.recommendedDistance ?? 2.75;
+    let dist = overrideDist ?? rig?.recommendedDistance ?? 2.75;
 
     if (target !== 'body' && rig) {
       rig.root.updateMatrixWorld(true);
@@ -778,18 +824,18 @@ export const AnimeMannequinStudio: React.FC = () => {
         const hb = rig.getJointObject('head');
         if (hb) hb.getWorldPosition(newTarget);
         newTarget.y += 0.06;
-        dist = 0.56;
+        dist = overrideDist ?? 0.56;
       } else if (target === 'leftHand' || target === 'rightHand') {
         const hb = rig.getJointObject(target);
         if (hb) hb.getWorldPosition(newTarget);
         newTarget.y -= 0.055;
-        dist = 0.42;
+        dist = overrideDist ?? 0.42;
       } else if (target === 'foot') {
         const fb = rig.getJointObject('leftFoot');
         if (fb) fb.getWorldPosition(newTarget);
         newTarget.y -= 0.03;
         newTarget.z += 0.04;
-        dist = 0.44;
+        dist = overrideDist ?? 0.44;
       }
     }
 
@@ -804,6 +850,24 @@ export const AnimeMannequinStudio: React.FC = () => {
     controls.update();
   };
 
+  const enterHandRefMode = (side: 'left' | 'right') => {
+    setHandRefMode(side);
+    setHandSide(side);
+    setManipMode('fk');
+    setHipsTranslate(false);
+    setShowPlumbLine(false);
+    setShowTiltAxes(false);
+    setShowHeadRuler(false);
+    setSelectedJoint(side === 'left' ? 'leftHand' : 'rightHand');
+    focusCameraOn(side === 'left' ? 'leftHand' : 'rightHand', 0.30);
+  };
+
+  const exitHandRefMode = () => {
+    setHandRefMode('off');
+    setSelectedJoint(null);
+    focusCameraOn('body');
+  };
+
   const applyHandGesturePreset = (presetId: string, state: FingerCurlState) => {
     const rig = getActiveRig();
     if (rig) pushUndoSnapshot(rig.captureSnapshot());
@@ -816,6 +880,15 @@ export const AnimeMannequinStudio: React.FC = () => {
 
   const updateFingerCurl = (finger: keyof Omit<FingerCurlState, 'spread'>, val: number) => {
     const next = { ...fingerState, [finger]: val };
+    setHandPresetId('');
+    setFingerState(next);
+    vrmRigRef.current?.setHandGesture(handSide, next);
+    setActivePresetId('');
+    setActiveCustomPoseId(null);
+  };
+
+  const updateFingerSpread = (valPct: number) => {
+    const next = { ...fingerState, spread: valPct / 100 };
     setHandPresetId('');
     setFingerState(next);
     vrmRigRef.current?.setHandGesture(handSide, next);
@@ -1106,6 +1179,14 @@ export const AnimeMannequinStudio: React.FC = () => {
             <JointSlider label={isEn ? 'Middle' : 'Средний'} min={0} max={100} unit="%" value={fingerState.middle} onChange={(v) => updateFingerCurl('middle', v)} />
             <JointSlider label={isEn ? 'Ring' : 'Безымянный'} min={0} max={100} unit="%" value={fingerState.ring} onChange={(v) => updateFingerCurl('ring', v)} />
             <JointSlider label={isEn ? 'Pinky' : 'Мизинец'} min={0} max={100} unit="%" value={fingerState.little} onChange={(v) => updateFingerCurl('little', v)} />
+            <JointSlider
+              label={isEn ? 'Spread' : 'Разведение'}
+              min={-40}
+              max={100}
+              unit="%"
+              value={Math.round((fingerState.spread ?? 0) * 100)}
+              onChange={updateFingerSpread}
+            />
           </div>
         )}
 
@@ -1198,6 +1279,46 @@ export const AnimeMannequinStudio: React.FC = () => {
             <button type="button" className="btn-action small" onClick={handleGroundToFloor}>
               <ArrowDownToLine size={12} /> {isEn ? 'Ground' : 'На пол'}
             </button>
+
+            <div className="btn-group">
+              <button
+                type="button"
+                className={`btn-chip ${handRefMode !== 'off' ? 'active' : ''}`}
+                onClick={() => (handRefMode !== 'off' ? exitHandRefMode() : enterHandRefMode(handSide === 'right' ? 'right' : 'left'))}
+                title={
+                  isEn
+                    ? 'Dedicated Hand Reference Mode: frames hand close-up and exposes 3D finger phalanx joints'
+                    : 'Режим кисти: крупный план руки с 3D-точками для каждой фаланги пальцев'
+                }
+              >
+                <Hand size={12} style={{ verticalAlign: -2, marginRight: 4 }} />
+                {handRefMode !== 'off'
+                  ? isEn
+                    ? 'Exit Hand Ref'
+                    : 'Выйти из кисти'
+                  : isEn
+                    ? 'Hand Ref'
+                    : 'Режим кисти'}
+              </button>
+              {handRefMode !== 'off' && (
+                <>
+                  <button
+                    type="button"
+                    className={`btn-chip ${handRefMode === 'left' ? 'active' : ''}`}
+                    onClick={() => enterHandRefMode('left')}
+                  >
+                    {isEn ? 'L' : 'Л'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn-chip ${handRefMode === 'right' ? 'active' : ''}`}
+                    onClick={() => enterHandRefMode('right')}
+                  >
+                    {isEn ? 'R' : 'П'}
+                  </button>
+                </>
+              )}
+            </div>
 
             <div
               className="btn-group"
@@ -1640,6 +1761,61 @@ export const AnimeMannequinStudio: React.FC = () => {
               </span>
             )}
           </div>
+          {(() => {
+            const activeFingerSide: 'left' | 'right' | null =
+              handRefMode !== 'off'
+                ? handRefMode
+                : cameraFocus === 'leftHand'
+                  ? 'left'
+                  : cameraFocus === 'rightHand'
+                    ? 'right'
+                    : null;
+            if (!activeFingerSide) return null;
+            const wristId: EditableJointId = activeFingerSide === 'left' ? 'leftHand' : 'rightHand';
+            const fingerRows: Array<{ key: FingerNameKey; en: string; ru: string }> = [
+              { key: 'Thumb', en: 'Thumb', ru: 'Большой' },
+              { key: 'Index', en: 'Index', ru: 'Указат.' },
+              { key: 'Middle', en: 'Middle', ru: 'Средний' },
+              { key: 'Ring', en: 'Ring', ru: 'Безым.' },
+              { key: 'Little', en: 'Pinky', ru: 'Мизинец' },
+            ];
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 6, paddingBottom: 8, borderBottom: '1px solid var(--border)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: '#93c5fd' }}>
+                    {isEn
+                      ? `Finger Phalanges (${activeFingerSide === 'left' ? 'L' : 'R'})`
+                      : `Фаланги пальцев (${activeFingerSide === 'left' ? 'Л' : 'П'})`}
+                  </span>
+                  <button
+                    type="button"
+                    className={`joint-pick-btn ${selectedJoint === wristId ? 'active' : ''}`}
+                    onClick={() => setSelectedJoint(wristId)}
+                  >
+                    {isEn ? 'Wrist' : 'Запястье'}
+                  </button>
+                </div>
+                {fingerRows.map((fr) => (
+                  <div key={fr.key} style={{ display: 'grid', gridTemplateColumns: '1fr 34px 34px 34px', alignItems: 'center', gap: 4 }}>
+                    <span className="joint-pair-label">{isEn ? fr.en : fr.ru}</span>
+                    {(['Proximal', 'Intermediate', 'Distal'] as const).map((seg, idx) => {
+                      const jId = `${activeFingerSide}${fr.key}${seg}` as EditableJointId;
+                      return (
+                        <button
+                          key={seg}
+                          type="button"
+                          className={`joint-pick-btn ${selectedJoint === jId ? 'active' : ''}`}
+                          onClick={() => setSelectedJoint(jId)}
+                        >
+                          {idx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
           <div className="joint-chip-grid torso">
             {QUICK_TORSO_JOINTS.map((id) => (
               <button

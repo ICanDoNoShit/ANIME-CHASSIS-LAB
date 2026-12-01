@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import type { Lang } from '../i18n/LanguageContext';
 
+export type FingerNameKey = 'Thumb' | 'Index' | 'Middle' | 'Ring' | 'Little';
+export type FingerSegmentKey = 'Proximal' | 'Intermediate' | 'Distal';
+
+export type FingerJointId =
+  | `left${FingerNameKey}${FingerSegmentKey}`
+  | `right${FingerNameKey}${FingerSegmentKey}`;
+
 export type EditableJointId =
   | 'hips'
   | 'spine'
@@ -20,7 +27,8 @@ export type EditableJointId =
   | 'leftFoot'
   | 'rightUpperLeg'
   | 'rightLowerLeg'
-  | 'rightFoot';
+  | 'rightFoot'
+  | FingerJointId;
 
 export type IkLimbId = 'leftHand' | 'rightHand' | 'leftFoot' | 'rightFoot';
 
@@ -35,6 +43,8 @@ export interface JointMeta {
   canTranslate?: boolean;
   ikLimb?: IkLimbId;
   mirrorPair?: EditableJointId;
+  isFinger?: boolean;
+  fingerSide?: 'left' | 'right';
 }
 
 export const EDITABLE_JOINTS: JointMeta[] = [
@@ -61,6 +71,52 @@ export const EDITABLE_JOINTS: JointMeta[] = [
   { id: 'rightUpperLeg', labelRu: 'П. Бедро', labelEn: 'R. Thigh', shortRu: 'П.Бедро', shortEn: 'R.Thigh', group: 'right', colorHex: '#fbbf24', mirrorPair: 'leftUpperLeg' },
   { id: 'rightLowerLeg', labelRu: 'П. Колено', labelEn: 'R. Knee', shortRu: 'П.Колено', shortEn: 'R.Knee', group: 'right', colorHex: '#f59e0b', mirrorPair: 'leftLowerLeg' },
   { id: 'rightFoot', labelRu: 'П. Стопа', labelEn: 'R. Foot', shortRu: 'П.Стопа', shortEn: 'R.Foot', group: 'right', colorHex: '#f43f5e', ikLimb: 'rightFoot', mirrorPair: 'leftFoot' },
+  ...((): JointMeta[] => {
+    const fingers: Array<{
+      key: FingerNameKey;
+      ru: string;
+      en: string;
+      shortRu: string;
+      shortEn: string;
+      color: string;
+    }> = [
+      { key: 'Thumb', ru: 'Большой', en: 'Thumb', shortRu: 'Бол.', shortEn: 'Thm', color: '#f472b6' },
+      { key: 'Index', ru: 'Указат.', en: 'Index', shortRu: 'Ук.', shortEn: 'Idx', color: '#38bdf8' },
+      { key: 'Middle', ru: 'Средний', en: 'Middle', shortRu: 'Ср.', shortEn: 'Mid', color: '#34d399' },
+      { key: 'Ring', ru: 'Безым.', en: 'Ring', shortRu: 'Без.', shortEn: 'Rng', color: '#fbbf24' },
+      { key: 'Little', ru: 'Мизинец', en: 'Pinky', shortRu: 'Миз.', shortEn: 'Pnk', color: '#a78bfa' },
+    ];
+    const segs: Array<{ key: FingerSegmentKey; idx: number; ru: string; en: string }> = [
+      { key: 'Proximal', idx: 1, ru: '1 (осн.)', en: '1 (base)' },
+      { key: 'Intermediate', idx: 2, ru: '2 (сред.)', en: '2 (mid)' },
+      { key: 'Distal', idx: 3, ru: '3 (конч.)', en: '3 (tip)' },
+    ];
+    const out: JointMeta[] = [];
+    for (const side of ['left', 'right'] as const) {
+      const other = side === 'left' ? 'right' : 'left';
+      const sRu = side === 'left' ? 'Л.' : 'П.';
+      const sEn = side === 'left' ? 'L.' : 'R.';
+      for (const f of fingers) {
+        for (const seg of segs) {
+          const id = `${side}${f.key}${seg.key}` as FingerJointId;
+          const mirrorId = `${other}${f.key}${seg.key}` as FingerJointId;
+          out.push({
+            id,
+            labelRu: `${sRu} ${f.ru} ${seg.ru}`,
+            labelEn: `${sEn} ${f.en} ${seg.en}`,
+            shortRu: `${sRu}${f.shortRu}${seg.idx}`,
+            shortEn: `${sEn}${f.shortEn}${seg.idx}`,
+            group: side,
+            colorHex: f.color,
+            mirrorPair: mirrorId,
+            isFinger: true,
+            fingerSide: side,
+          });
+        }
+      }
+    }
+    return out;
+  })(),
 ];
 
 export const JOINT_META_BY_ID: Record<EditableJointId, JointMeta> = Object.fromEntries(
