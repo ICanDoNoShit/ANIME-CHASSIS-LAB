@@ -148,6 +148,7 @@ export interface InteractivePoseRig {
   solveTwoBoneIK: (limb: IkLimbId, targetWorldPos: THREE.Vector3, poleSwivelDeg?: number) => void;
   captureSnapshot: () => PoseSnapshot;
   restoreSnapshot: (snap: PoseSnapshot) => void;
+  clampJointRotation?: (id: EditableJointId) => boolean;
   updateGuides: () => void;
   dispose: () => void;
 }

@@ -21,6 +21,8 @@ import {
   Download,
   FolderOpen,
   Hand,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 import { StudioToolbar } from './StudioToolbar';
 import {
@@ -173,6 +175,7 @@ export const AnimeMannequinStudio: React.FC = () => {
   const [manipMode, setManipMode] = useState<ManipMode>('fk');
   const [hipsTranslate, setHipsTranslate] = useState<boolean>(false);
   const [showJointHandles, setShowJointHandles] = useState<boolean>(true);
+  const [jointLimitsEnabled, setJointLimitsEnabled] = useState<boolean>(true);
   const [poleSwivel, setPoleSwivel] = useState<number>(0);
   const [selectedEuler, setSelectedEuler] = useState<[number, number, number]>([0, 0, 0]);
   const [undoCount, setUndoCount] = useState<number>(0);
@@ -215,6 +218,8 @@ export const AnimeMannequinStudio: React.FC = () => {
   manipModeRef.current = manipMode;
   const showJointHandlesRef = useRef<boolean>(showJointHandles);
   showJointHandlesRef.current = showJointHandles;
+  const jointLimitsEnabledRef = useRef<boolean>(jointLimitsEnabled);
+  jointLimitsEnabledRef.current = jointLimitsEnabled;
   const poleSwivelRef = useRef<number>(poleSwivel);
   poleSwivelRef.current = poleSwivel;
   const handRefModeRef = useRef<'off' | 'left' | 'right'>(handRefMode);
@@ -396,6 +401,9 @@ export const AnimeMannequinStudio: React.FC = () => {
       if (manipModeRef.current === 'ik' && meta?.ikLimb) {
         activeRig.solveTwoBoneIK(meta.ikLimb, ikDummy.position, poleSwivelRef.current);
       } else {
+        if (jointLimitsEnabledRef.current && sel) {
+          activeRig.clampJointRotation?.(sel);
+        }
         activeRig.updateGuides();
       }
       syncSelectedEuler();
@@ -947,6 +955,10 @@ export const AnimeMannequinStudio: React.FC = () => {
         'YXZ',
       ),
     );
+    if (jointLimitsEnabledRef.current) {
+      rig.clampJointRotation?.(selectedJoint);
+      syncSelectedEuler();
+    }
     rig.updateGuides();
     setActivePresetId('');
     setActiveCustomPoseId(null);
@@ -1274,6 +1286,22 @@ export const AnimeMannequinStudio: React.FC = () => {
               {isEn
                 ? `Handles (${showJointHandles ? 'On' : 'Hidden'}, H)`
                 : `Точки (${showJointHandles ? 'Вкл' : 'Скрыты'}, H)`}
+            </button>
+
+            <button
+              type="button"
+              className={`btn-action small ${jointLimitsEnabled ? 'primary' : ''}`}
+              onClick={() => setJointLimitsEnabled((v) => !v)}
+              title={
+                isEn
+                  ? 'Anatomical Unity Humanoid joint rotation limits (keeps fingers, elbows, knees, and spine within natural ranges)'
+                  : 'Анатомические ограничения углов по стандарту Unity Humanoid (не дают вывернуть пальцы, локти, колени и спину)'
+              }
+            >
+              {jointLimitsEnabled ? <Lock size={12} /> : <Unlock size={12} />}
+              {isEn
+                ? `Limits: ${jointLimitsEnabled ? 'On' : 'Off'}`
+                : `Лимиты: ${jointLimitsEnabled ? 'Вкл' : 'Выкл'}`}
             </button>
 
             <button type="button" className="btn-action small" onClick={handleGroundToFloor}>

@@ -10,6 +10,7 @@ import {
   PoseSnapshot,
 } from './poseEditorTypes';
 import { solveAnalyticalTwoBoneIK } from './twoBoneIK';
+import { getVrmJointLimits } from './humanoidJointLimits';
 
 export interface FingerCurlState {
   thumb: number;
@@ -746,6 +747,47 @@ export async function loadVrmMannequin(
     updateGuides();
   };
 
+  const clampInvRest = new THREE.Quaternion();
+  const clampDeltaQ = new THREE.Quaternion();
+  const clampEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+
+  const clampJointRotation = (id: EditableJointId): boolean => {
+    const limits = getVrmJointLimits(id, isVrm0);
+    if (!limits) return false;
+    const bName = resolveEditableBoneName(id);
+    const bone = boneMap.get(bName);
+    const rest = restQuats.get(bName);
+    if (!bone || !rest) return false;
+
+    clampInvRest.copy(rest).invert();
+    clampDeltaQ.copy(clampInvRest).multiply(bone.quaternion);
+    clampEuler.setFromQuaternion(clampDeltaQ, 'YXZ');
+
+    const degX = THREE.MathUtils.radToDeg(clampEuler.x);
+    const degY = THREE.MathUtils.radToDeg(clampEuler.y);
+    const degZ = THREE.MathUtils.radToDeg(clampEuler.z);
+
+    const cx = THREE.MathUtils.clamp(degX, limits.x[0], limits.x[1]);
+    const cy = THREE.MathUtils.clamp(degY, limits.y[0], limits.y[1]);
+    const cz = THREE.MathUtils.clamp(degZ, limits.z[0], limits.z[1]);
+
+    const radX = cx * DEG2RAD;
+    const radY = cy * DEG2RAD;
+    const radZ = cz * DEG2RAD;
+
+    if (
+      Math.abs(radX - clampEuler.x) > 1e-4 ||
+      Math.abs(radY - clampEuler.y) > 1e-4 ||
+      Math.abs(radZ - clampEuler.z) > 1e-4
+    ) {
+      clampEuler.set(radX, radY, radZ, 'YXZ');
+      clampDeltaQ.setFromEuler(clampEuler);
+      bone.quaternion.copy(rest).multiply(clampDeltaQ);
+      return true;
+    }
+    return false;
+  };
+
   const solveTwoBoneIK = (limb: IkLimbId, targetWorldPos: THREE.Vector3, poleSwivelDeg = 0) => {
     const isLeg = limb === 'leftFoot' || limb === 'rightFoot';
     const isLeft = limb === 'leftHand' || limb === 'leftFoot';
@@ -821,6 +863,7 @@ export async function loadVrmMannequin(
     solveTwoBoneIK,
     captureSnapshot,
     restoreSnapshot,
+    clampJointRotation,
     updateGuides,
     setShading: applyShading,
     setHelpersVisible,
