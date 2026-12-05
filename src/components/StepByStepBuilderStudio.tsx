@@ -519,7 +519,19 @@ export const StepByStepBuilderStudio: React.FC = () => {
     setFocusedMuscleId(null);
     setHoveredChipMuscleId(null);
     setClickedDetail(null);
-    activeTimelineItemRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const item = activeTimelineItemRef.current;
+    if (item && window.innerWidth > 960) {
+      const scrollParent = item.closest('.side-panel') as HTMLElement | null;
+      if (scrollParent && scrollParent.scrollHeight > scrollParent.clientHeight) {
+        const parentRect = scrollParent.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        if (itemRect.top < parentRect.top) {
+          scrollParent.scrollTop += itemRect.top - parentRect.top - 8;
+        } else if (itemRect.bottom > parentRect.bottom) {
+          scrollParent.scrollTop += itemRect.bottom - parentRect.bottom + 8;
+        }
+      }
+    }
   }, [moduleId, stepIndex]);
 
   // Apply cumulative visibility, current-step highlight, X-ray previous layer & 1-side clip
